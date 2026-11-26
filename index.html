@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amlak OS Group Structure</title>
+<meta name="description" content="Board paper for Amlak Finance PJSC: the limits on the Amlak OS group, four governance options, the recommended three-tier structure in seven views, the capital plan, cap tables and the valuation approach.">
+<meta name="theme-color" content="#0C653A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23DFC42B'/%3E%3Cpath d='M0 21c6-2 18-3 32 1v10H0z' fill='%23005A50'/%3E%3Cpath d='M4 15c8-1 14 2 22 9-6-7-12-9-16-9 3-6 9-9 18-13-10 3-18 7-14 14z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Board paper that reads like a structuring memo and works like an instrument.
+   IDEA: one group chart, redrawn through different lenses, the way a prospectus shows ownership, funds flow and regulation of the same group.
+   PICTURE: the group chart with seven view tabs and an ownership-stage selector; flows move along its lines.
+   COLOUR and TYPE: Amlak green and gold with greys, one tone per flow type. Inter, per the house web standard.
+   LAYOUT: decisions, then limits, options, structure, plan, valuation, cap tables and risks, in the order the Board will read them. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFCFB,#0A1411);--bg2:light-dark(#F1F4F2,#10201A);--card:light-dark(#FFFFFF,#12241D);--ink:light-dark(#0F1D17,#E8EFEA);--ink2:light-dark(#46554D,#A9BDB2);--ink3:light-dark(#66756D,#86998F);
+--line:light-dark(#E2E8E4,#20362C);--line2:light-dark(#CBD5CF,#2D4A3D);
+--blue:#0C653A;--blue2:light-dark(#E7F0EB,#123426);--blueT:light-dark(#0C653A,#8FD3AE);--gold:#DFC42B;--goldT:light-dark(#F7F3CF,#2B280E);--goldD:light-dark(#6B5A00,#E9D867);
+--amber:#8A6D00;--amberT:light-dark(#F7F3CF,#2B280E);--green:#15803D;--greenT:light-dark(#E8F6EE,#0F2C1C);--red:#C8372D;--redT:light-dark(#FDECEA,#3A1513);
+--c-own:light-dark(#0C653A,#4CB77F);--c-cash:light-dark(#005A50,#46B3A3);--c-rev:#3E9B6E;--c-int:#B07D12;--c-data:#2E8C7E;--c-fn:#7C8A84;--c-lic:light-dark(#8A6D00,#D8CC20);
+--e-hc:light-dark(#001E20,#9FB8AE);--e-hold:light-dark(#0C653A,#4CB77F);--e-portal:#3E9B6E;--e-tok:#DFC42B;--e-fin:#B07D12;--e-inv:#7C8A84;--e-cap:light-dark(#282B32,#CBD5E1);--e-capb:light-dark(#AEAEAE,#64748B);
+--r:14px;--ease:cubic-bezier(.2,0,0,1)}
+.logo{width:26px;height:27px;flex:none}
+.asks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+.ask{background:var(--blue);color:#fff;border-radius:var(--r);padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:transform .15s var(--ease)}
+.ask:hover{transform:translateY(-2px)}.ask .k{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.04em}.ask b{font-size:16px}.ask p{font-size:13.5px;color:#DCEBE2}
+.node.div rect{stroke-dasharray:6 4;stroke:color-mix(in srgb,var(--blue) 55%,var(--line2))}
+.node.co rect{stroke:color-mix(in srgb,var(--blue) 55%,var(--line2))}
+@media(max-width:1060px){.asks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.asks{grid-template-columns:1fr}.steps .stp p{display:none}}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0;font-weight:650;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4.2vw,44px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px}
+p{margin:0;text-wrap:pretty}.mut{color:var(--ink2)}.sm{font-size:14px}.xs{font-size:13px;color:var(--ink3)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}.alt{background:var(--bg2)}
+a{color:var(--blueT)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--card);padding:8px 12px;border-radius:8px}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1240px;margin:0 auto;display:flex;gap:16px;align-items:center;padding:10px max(5vw,16px)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:650;font-size:15px;flex:none}
+.tag{font-size:12px;font-weight:650;padding:3px 9px;border-radius:99px;background:var(--goldT);color:var(--goldD);white-space:nowrap}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink2);font-size:14px;padding:8px 10px;border-radius:8px;transition:background .15s,color .15s}
+nav.scroll a:hover,nav.scroll a.on{background:var(--blue2);color:var(--blueT)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}.hero .in{position:relative}
+.lede{font-size:18px;color:var(--ink2);max-width:66ch;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:28px;counter-reset:s}
+.stp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.stp:hover{border-color:var(--blue);transform:translateY(-2px)}
+.stp .k{font-size:12px;font-weight:650;color:var(--blueT)}.stp b{font-size:15px}.stp p{font-size:13px;color:var(--ink2)}
+.stp.add{border-style:dashed}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.h2row{margin-bottom:20px}.h2row p{max-width:72ch;margin-top:8px}
+.eb{font-size:13px;font-weight:650;color:var(--blueT);margin-bottom:6px}
+/* limits */
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.lc{align-items:start}.lc .t{grid-row:1;margin-top:2px}.lc p{grid-column:2}.lc b{font-size:15px}.lc p{font-size:14px;color:var(--ink2)}
+.badge{font-size:11px;font-weight:650;padding:3px 8px;border-radius:99px;white-space:nowrap;height:fit-content}
+.b-law{background:var(--redT);color:var(--red)}.b-tax{background:var(--amberT);color:var(--amber)}.b-rule{background:var(--blue2);color:var(--blueT)}
+.subh{font-size:15px;font-weight:650;margin:26px 0 12px;display:flex;gap:10px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink2);font-size:13px;background:var(--bg2)}
+td.n,th.n{text-align:right}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rec{background:var(--blue2)}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.op{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.op.win{border:2px solid var(--blue);box-shadow:0 8px 24px rgba(12,101,58,.14)}
+.op svg{width:100%;height:auto;background:var(--bg2);border-radius:10px}
+.op h3{font-size:16px}.op .sc{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}
+.pc{margin:0;padding-left:0;list-style:none;font-size:13.5px;color:var(--ink2)}.pc li{padding-left:20px;position:relative;margin:4px 0}
+.pc li::before{position:absolute;left:0;font-weight:700}.pc.p li::before{content:"+";color:var(--green)}.pc.c li::before{content:"\2212";color:var(--red)}
+.dots{white-space:nowrap;letter-spacing:2px;color:var(--blue)}.dots s{color:var(--line2);text-decoration:none}
+/* explorer */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--card);color:var(--ink2);font:inherit;font-size:14px;padding:0 12px;min-height:40px;cursor:pointer;transition:background .15s}
+.seg button:hover{background:var(--bg2)}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--blue);color:#fff}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:12px}
+.tabs button{flex:none;display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:550;border-radius:99px;padding:0 14px;min-height:42px;cursor:pointer}
+.tabs button i{width:10px;height:10px;border-radius:99px;display:inline-block}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,.node:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lbl{font-size:13px;color:var(--ink3);margin-right:6px}
+.tog{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}.tog input{width:18px;height:18px;accent-color:var(--blue)}
+.mapwrap{overflow-x:auto}
+#map{display:block;width:100%;min-width:760px;height:auto}
+.node rect{fill:var(--card);stroke-width:2;stroke:var(--line2);transition:stroke .3s,opacity .3s}
+.node{transition:opacity .35s}.node text{fill:var(--ink);font-family:Inter,system-ui,sans-serif}.node .s{fill:var(--ink2)}
+.node.planned{opacity:.38}.node.planned rect{stroke-dasharray:5 4}
+.node.setup rect{stroke:var(--amber)}.node.earn rect{stroke:var(--green)}.node.parent rect{stroke:var(--ink);fill:var(--bg2)}.node.ext rect{fill:var(--bg2);stroke:var(--line)}
+.node.hid{display:none}
+.edge{fill:none;stroke-width:2.2;opacity:.95;stroke-dasharray:7 7;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.elab{font-size:11.5px;font-weight:600;font-family:Inter,system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.status{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;color:var(--ink2)}
+.status span{display:inline-flex;gap:6px;align-items:center}.sq{width:12px;height:12px;border-radius:3px;border:2px solid;display:inline-block}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px}
+.vlist{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--ink2)}.vlist li{margin:6px 0}.vlist b{color:var(--ink)}
+.ct{display:grid;grid-template-columns:140px minmax(0,1fr) 86px;gap:6px 12px;align-items:center;font-size:14px}
+.bar{position:relative;display:flex;height:24px;border-radius:7px;overflow:hidden;background:var(--bg2)}
+.bar i{display:block;height:100%;transition:width .4s var(--ease)}
+.bar .th{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1.5px dashed var(--ink3);opacity:.7}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-top:10px}
+.keys span{display:inline-flex;gap:6px;align-items:center}.keys i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.hb{display:grid;grid-template-columns:200px minmax(0,1fr) 84px;gap:8px 12px;align-items:center;font-size:14px;margin:6px 0}.hb .bar{height:20px}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kpi{background:var(--bg2);border-radius:10px;padding:10px}.kpi b{display:block;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.2}.kpi span{font-size:12px;color:var(--ink3)}
+input[type=range]{accent-color:var(--blue);width:100%}
+.note{font-size:13px;color:var(--ink3);margin-top:10px}
+/* value */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mile{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.mile::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:var(--line2)}
+.ms{position:relative;padding:0 10px 0 0}.ms i{display:block;width:14px;height:14px;border-radius:99px;background:var(--blue);border:3px solid var(--card);box-shadow:0 0 0 2px var(--blue);margin:8px 0 10px}
+.ms b{font-size:14px;display:block}.ms p{font-size:13px;color:var(--ink2);margin-top:4px}.ms .w{font-size:12px;color:var(--blueT);font-weight:650}
+.lv{font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.lv.H{background:var(--redT);color:var(--red)}.lv.M{background:var(--amberT);color:var(--amber)}.lv.L{background:var(--greenT);color:var(--green)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fbar{position:sticky;top:57px;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.fbar .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.kgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}.kt b{display:block;font-size:21px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}.kt span{font-size:12.5px;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chips button{border:1px solid var(--line2);background:var(--card);color:var(--ink2);font:inherit;font-size:13px;border-radius:99px;padding:0 12px;min-height:36px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chart{position:relative;height:300px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.st0,.st1,.st2,.st3{font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:99px;white-space:nowrap;display:inline-block}
+.st0{background:var(--bg2);color:var(--ink3)}.st1{background:var(--amberT);color:var(--amber)}.st2{background:var(--blue2);color:var(--blueT)}.st3{background:var(--greenT);color:var(--green)}
+.cell2{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.calc label{font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+.calc input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--ink);min-height:42px}
+.capc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+td.neg{color:var(--red)}
+tr.tot td{font-weight:650;background:var(--bg2)}
+@media(max-width:1060px){.kgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.capc{grid-template-columns:1fr}.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kgrid{grid-template-columns:1fr 1fr}.fbar{top:52px}}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.src{columns:2;column-gap:32px;font-size:13px;color:var(--ink2);padding-left:18px}.src li{margin:0 0 6px;break-inside:avoid}
+pre,.scroll{overflow-x:auto}
+@media(max-width:1060px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}.vgrid,.grid2,.two{grid-template-columns:1fr}}
+@media(max-width:600px){.steps,.opts,.lim{grid-template-columns:1fr}.brand span.n{display:none}.ct{grid-template-columns:92px minmax(0,1fr) 66px;font-size:13px}.hb{grid-template-columns:1fr 70px}.hb .bar{grid-column:1/-1;order:3}.mile{grid-template-columns:1fr}.mile::before{display:none}.src{columns:1}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-steps" viewBox="0 0 24 24"><path d="M4 20h4v-4h4v-4h4V8h4V4"/></symbol>
+</svg>
+<header class="top"><div class="topin">
+ <div class="brand"><svg class="logo" viewBox="0 0 65 68" role="img" aria-label="Amlak Finance"><defs><clipPath id="alc"><rect x="1.4" y="1.5" width="62.3" height="64.7"/></clipPath></defs><rect x="0.8" y="0.9" fill="#FFFFFF" width="63.6" height="65.9"/><rect x="1.4" y="1.5" fill="#DFC42B" width="62.3" height="64.7"/><g clip-path="url(#alc)"><path fill="#005A50" d="M1.4,66.2V41.3c6.8-1.4,28.6-7.2,62.3,2v22.9H1.4z"/><path fill="#001E20" d="M1.4,41.6L1.4,41.6c3.1-0.8,22.8-5.3,55.6,10.6C26.1,33.9,4.6,40.5,1.4,41.6"/><path fill="#FFFFFF" d="M25.7,26.4l0.1-0.8c0.2-0.7,0.8-0.6,1-0.9c0.3-0.8,0.3-2,0.7-2.7 c-0.6,0.4-1.5,0.8-1.9,1.4C25,24.1,25.8,25.5,25.7,26.4 M39.2,26.4c6.7,1.3,14.8,8.3,24.6,11.4v-0.7c-3.8-1.6-8.8-4.4-15.2-8.8 c0,0-14.5-10.8-22.6,2.2L25.1,32c-0.1,0-0.3-0.1-0.4-0.1C18.4,17.6,37.3,9.6,37.3,9.6c7.4-3,12.4-5.8,15.6-8.1h-3.2 c-3.2,1.8-7.5,3.9-13.3,6.1c0,0-19.1,6.7-13.5,23.8c-11.6-3.2-19.5-2-19.5-2s7.7-0.7,20,3.4c0.3,0.7,0.6,1.4,1,2.2 c0,0,0.3-0.6,1-1.5c8.7,3.1,19.5,8.5,31.4,18c-11-10.4-21.7-16-30.6-19C28.5,29.4,33,25.2,39.2,26.4"/><path fill="#FFFFFF" d="M8.4,54.1l-3.2,9.7h2.2l0.6-2h3.2l0.6,2h2.3L11,54.1H8.4z M8.6,60l1.1-3.4 l1,3.4H8.6z M22.1,59l-1.9-4.9h-2.6v9.7h2.1v-6.5l1.6,4.2h1.5l1.6-4.2v6.5h2.2v-9.7H24L22.1,59z M33.2,54.1h-2.2v9.7h6.2v-1.9h-4 V54.1z M42.9,54.1l-3.2,9.7H42l0.6-2h3.2l0.6,2h2.3l-3.2-9.7H42.9z M43.1,60l1.1-3.4l1.1,3.4H43.1z M56.5,58.6l3.4-4.5h-2.6 l-3.1,4.4v-4.4H52v9.7h2.2v-3.2l0.5-0.7l2.6,3.9h2.7L56.5,58.6z"/></g></svg><span class="n">Amlak OS group structure</span><span class="tag">For the Board · Confidential</span></div>
+ <nav class="scroll" aria-label="Sections"><a href="#decide">Decision</a><a href="#limits">1 Limits</a><a href="#options">2 Options</a><a href="#structure">3 Structure</a><a href="#dash">4 Dashboard</a><a href="#costs">5 Costs</a><a href="#cash">6 Revenue and cash</a><a href="#stake">7 Stakeholders</a><a href="#value">8 Valuation</a><a href="#captables">9 Cap tables</a><a href="#next">Risks and next</a></nav>
+</div></header>
+
+<main id="main">
+<section class="band hero" id="decide">
+ <canvas id="net" aria-hidden="true"></canvas>
+ <div class="in">
+  <p class="xs">Board paper · For decision · Confidential</p>
+  <h1 style="margin-top:8px">A holding company, a platform company and one operating company per business case meets every regulatory limit and leaves room for partners in each venture and in the platform.</h1>
+  <p class="lede">The Board is asked to approve four things: the design principles the group is built within, the three-tier structure, the capital commitment released at milestone gates, and the valuation approach. Every company starts at Day 0. The page runs in that order, and every figure responds to the case selected.</p>
+  <div class="asks">
+   <a class="ask" href="#limits"><span class="k">DECISION 1</span><b>Design principles</b><p>Seven legal limits, three tax thresholds and nine ownership rules.</p></a>
+   <a class="ask" href="#structure"><span class="k">DECISION 2</span><b>Three-tier structure</b><p>A HoldCo, a platform company and four OpCos, with a capital vehicle beside the HoldCo.</p></a>
+   <a class="ask" href="#dash"><span class="k">DECISION 3</span><b>Capital commitment</b><p><span id="askC" class="num"></span>, released in tranches at each company's gates.</p></a>
+   <a class="ask" href="#value"><span class="k">DECISION 4</span><b>Valuation approach</b><p>Each company valued on its own metric and added up on Amlak's look-through share.</p></a>
+  </div>
+  <div class="steps">
+   <a class="stp" href="#limits"><span class="k">1</span><b>Limits</b><p>What the law fixes, and the ownership rules proposed.</p></a>
+   <a class="stp" href="#options"><span class="k">2</span><b>Options</b><p>Four governance structures, scored on nine tests.</p></a>
+   <a class="stp" href="#structure"><span class="k">3</span><b>Structure</b><p>One chart in seven views, at each ownership stage.</p></a>
+   <a class="stp" href="#dash"><span class="k">4</span><b>Dashboard</b><p>Commitment, funding need, break-even and Year 5.</p></a>
+   <a class="stp" href="#costs"><span class="k">5</span><b>Costs</b><p>Every cost head per company at Day 0, build at three times.</p></a>
+   <a class="stp" href="#cash"><span class="k">6</span><b>Revenue and cash</b><p>Streams, annual cash flow and internal revenue.</p></a>
+   <a class="stp" href="#stake"><span class="k">7</span><b>Stakeholders</b><p>Onboarding, CAC and LTV for the OS and each case.</p></a>
+   <a class="stp" href="#value"><span class="k">8</span><b>Valuation</b><p>Sum of the parts for a listed parent.</p></a>
+   <a class="stp" href="#captables"><span class="k">9</span><b>Cap tables</b><p>Ownership of each company at each stage.</p></a>
+   <a class="stp" href="#next"><span class="k">10</span><b>Risks</b><p>Risks, confirmations and the decisions requested.</p></a>
+  </div>
+  <div class="subh" style="margin-top:34px">The nine tests every option is scored on</div>
+  <div class="tw scroll"><table id="crit" style="min-width:640px"></table></div>
+  <p class="note">Weights are proposed for the Board to confirm. Part 2 shows how the result changes under two alternative weightings.</p>
+ </div>
+</section>
+
+<section class="band" id="limits"><div class="in">
+ <div class="h2row"><p class="eb">Part 1</p><h2>The limits: what the law fixes, and the rules proposed</h2><p class="mut">Each point leads with its conclusion. Law tags are set by law or regulation and cannot be designed away; tax tags are thresholds that make some shapes cheaper; design rules are proposed for the Board to confirm.</p></div>
+ <div class="subh"><span class="badge b-law">Law and regulation</span>What the HoldCo and OpCos can be</div>
+ <div class="lim" id="limLaw"></div>
+ <div class="subh"><span class="badge b-tax">Tax thresholds</span>Ownership levels that change the tax result</div>
+ <div class="lim" id="limTax"></div>
+ <div class="subh"><span class="badge b-rule">Design rules</span>How ownership starts and how it may change</div>
+ <div class="lim" id="limRule"></div>
+ <div class="subh">Ownership path that follows from these rules</div>
+ <div class="tw scroll"><table class="stack" id="path"></table></div>
+ <p class="note">Reserve and partner stake sizes are proposals, tested against the cash model in Parts 4 to 6.</p>
+</div></section>
+
+<section class="band alt" id="options"><div class="in">
+ <div class="h2row"><p class="eb">Part 2</p><h2>Four ways to govern the group, and where the shared team, data and IP sit in each</h2><p class="mut">Each option is drawn on the same companies. In every option, one company employs the shared team and holds the data and IP, and contracts its services to the ventures; what changes is which company. Scores run from 1 to 5 and are weighted by the nine tests above. Change the weighting to check whether the choice holds.</p></div>
+ <div class="ctrl"><span class="lbl">Weighting</span><div class="seg" id="wset"><button aria-pressed="true" data-v="0">Proposed weights</button><button aria-pressed="false" data-v="1">Equal</button><button aria-pressed="false" data-v="2">Speed and cost first</button></div></div>
+ <div class="opts" id="opts"></div>
+ <div class="tw scroll" style="margin-top:16px"><table id="optT" style="min-width:720px"></table></div>
+ <p class="note" id="optNote"></p>
+</div></section>
+
+<section class="band" id="structure"><div class="in">
+ <div class="h2row"><p class="eb">Part 3</p><h2>The structure, one chart in seven views, for each option</h2><p class="mut">Pick a structure, a lens and an ownership stage. Three tiers is the recommendation; the other three options are drawn on the same companies, so the Board can compare them view by view.</p></div>
+ <div class="tabs" role="tablist" id="tabs" aria-label="Views"></div>
+ <div class="ctrl">
+  <div><span class="lbl">Structure</span><div class="seg" id="osel"><button aria-pressed="false" data-v="0">One company</button><button aria-pressed="false" data-v="1">Two tiers</button><button aria-pressed="true" data-v="2">Three tiers, recommended</button><button aria-pressed="false" data-v="3">Flat group</button></div></div>
+  <div><span class="lbl">Stage</span><div class="seg" id="tsel"></div></div>
+  <div><span class="lbl">Case</span><div class="seg" id="scen"><button aria-pressed="true" data-v="0">Capital-light</button><button aria-pressed="false" data-v="1">Moderate</button><button aria-pressed="false" data-v="2">Accelerated</button></div></div>
+ </div>
+ <div class="panel">
+  <div class="mapwrap"><svg id="map" viewBox="0 0 1000 590" role="img" aria-label="Group structure chart"></svg></div>
+  <div class="status"><span><i class="sq" style="border-color:var(--blue)"></i>Group company</span><span><i class="sq" style="border-color:var(--line2)"></i>Outside the group</span><span id="vkey"></span></div>
+ </div>
+ <div class="vgrid">
+  <div class="panel"><h3 id="vTitle"></h3><p class="sm mut" id="vRead" style="margin-top:6px"></p><ul class="vlist" id="vPts"></ul></div>
+  <div class="panel" id="vW"></div>
+ </div>
+ <p class="note">Every company forms at Day 0 under one CBUAE clearance. Envelopes are the business case authorisations, released 40% at formation, 30% at first revenue and 30% at the growth gate.</p>
+</div></section>
+
+<div id="fin">
+<div class="fbar" role="group" aria-label="Plan controls"><div class="in">
+ <span class="lbl">Case</span><div class="seg" id="fscen"><button aria-pressed="true" data-v="0">Capital-light</button><button aria-pressed="false" data-v="1">Moderate</button><button aria-pressed="false" data-v="2">Accelerated</button></div>
+ <span class="xs">All six companies start at Day 0. AED millions, by model year.</span>
+</div></div>
+
+<section class="band" id="dash"><div class="in">
+ <div class="h2row"><p class="eb">Part 4 · Dashboard</p><h2 id="dashT"></h2><p class="mut">One model drives every chart and table from here to Part 9. Change the case in the bar above and everything follows.</p></div>
+ <div class="kgrid" id="kpis"></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="panel"><h3>Revenue by company, with group EBITDA</h3><div class="chart"><svg id="chRev" role="img" aria-label="Revenue by company"></svg></div><div class="keys" id="kRev"></div></div>
+  <div class="panel"><h3>Cash needed against funding released</h3><div class="chart"><svg id="chCash" role="img" aria-label="Cumulative cash need and funding released"></svg></div><div class="keys" id="kCash"></div></div>
+ </div>
+ <p class="note" id="dashNote"></p>
+</div></section>
+
+<section class="band alt" id="costs"><div class="in">
+ <div class="h2row"><p class="eb">Part 5</p><h2>Fully loaded costs at Day 0, by cost head and company</h2><p class="mut">Each company's 36-month envelope from the business case documents, split into cost heads. Build cost is the technology module costing at three times; licensing is the published fees for three years; the Portal uses the concept paper's allocation; the other splits are assumptions. The platform column includes the HoldCo's running cost.</p></div>
+ <div class="tw scroll"><table id="costT" style="min-width:860px"></table></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="panel"><h3>Operating cost by head, per year</h3><div class="chips" id="coA"></div><div class="chart"><svg id="chCost" role="img" aria-label="Operating cost by head"></svg></div><div class="keys" id="kCost"></div></div>
+  <div class="panel"><h3>Build cost: on the OS against alone</h3><div class="tw scroll" style="margin-top:10px"><table id="buildT" style="min-width:480px"></table></div><p class="note" id="buildNote"></p></div>
+ </div>
+</div></section>
+
+<section class="band" id="cash"><div class="in">
+ <div class="h2row"><p class="eb">Part 6</p><h2>Revenue streams, cash flow and internal revenue</h2><p class="mut">Each stream is earned on the drivers in its business case. Revenue follows the adoption S-curve from the summary workbook (steepness 1.2, midpoint 2.5 years after first revenue) and is scaled so each company's Year 5 matches its case document.</p></div>
+ <div class="tw scroll"><table id="strT" class="stack"></table></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="panel"><h3>Revenue by stream, with operating cost</h3><div class="chips" id="coB"></div><div class="chart"><svg id="chStr" role="img" aria-label="Revenue by stream"></svg></div><div class="keys" id="kStr"></div></div>
+  <div class="panel"><h3 id="cfH">Cash flow and outlay by year</h3><div class="tw scroll" style="margin-top:10px"><table id="cfT" style="min-width:520px"></table></div><p class="note">Operating cash is revenue less operating cost, before tax and working capital. Capital held or deployed is regulatory capital, strategic capital and fund seed; it is recoverable and not a cost.</p></div>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h3>Internal revenue within the structure</h3>
+  <label for="fee2" class="sm" style="font-weight:600;display:block;margin-top:10px">OS licence fee: <span id="fee2V" class="num"></span> of OpCo revenue</label>
+  <input id="fee2" type="range" min="0" max="20" step="1" value="10" style="margin:8px 0 12px">
+  <div class="grid2"><div class="tw scroll"><table id="intT" style="min-width:520px"></table></div><div class="tw scroll"><table id="entT" style="min-width:520px"></table></div></div>
+  <p class="note">Assumed internal terms: shared services are 40% of the platform's opex, recharged at cost plus 5% in proportion to each OpCo's HR cost; the Portal receives 10% of Tokenization issuance fees and 10% of Financing arrangement fees as referral credits; the capital vehicle pays the Investment OpCo 1% a year on capital deployed. Every internal line cancels in the group total.</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="stake"><div class="in">
+ <div class="h2row"><p class="eb">Part 7</p><h2>Stakeholder onboarding: who joins when, who pays to win them, and what each is worth</h2><p class="mut">Growth and marketing cost sits on the OpCo that wins the stakeholder; onboarding happens once on the platform; lifetime value is earned across every company the stakeholder uses.</p></div>
+ <div class="tw scroll"><table id="progT" style="min-width:760px"></table></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="tw"><table id="stkT" class="stack"></table></div>
+  <div class="panel"><h3>CAC and LTV: one business case against the OS</h3><div class="chips" id="preset"></div><div class="calc" id="calc"></div><div class="kpis" id="calcOut" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div><p class="note" id="calcNote"></p></div>
+ </div>
+</div></section>
+<section class="band" id="value"><div class="in">
+ <div class="h2row"><p class="eb">Part 8</p><h2>The valuation story: each company on its own metric, added up, and made visible in steps</h2><p class="mut">For a listed parent, value only reaches the share price when the market can see it. The structure exists partly to make that possible.</p></div>
+ <div class="tw scroll"><table class="stack" id="vstory"></table></div>
+ <div class="grid2" style="margin-top:16px">
+  <div class="panel"><h3>Sum of the parts at Year 5</h3>
+   <div class="ctrl" style="margin:10px 0"><div class="seg" id="scen2"><button aria-pressed="true" data-v="0">Capital-light</button><button aria-pressed="false" data-v="1">Moderate</button><button aria-pressed="false" data-v="2">Accelerated</button></div></div>
+   <label for="disc" class="sm" style="font-weight:600">Holding discount: <span id="discV" class="num">10%</span></label>
+   <input id="disc" type="range" min="0" max="30" step="1" value="10" style="margin:8px 0 12px">
+   <div id="sotp"></div>
+  </div>
+  <div class="panel"><h3>When the market can see each part</h3>
+   <div class="mile" id="mile"></div>
+   <h3 style="margin-top:24px">What must be true for the story to hold</h3>
+   <ul class="vlist" id="must"></ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band alt" id="captables"><div class="in">
+ <div class="h2row"><p class="eb">Part 9</p><h2>Cap tables, one per company</h2><p class="mut">Fully diluted ownership at each stage, with the partner that changes it. Every company forms at Day 0; reserve and stake sizes are proposals for the Board to confirm.</p></div>
+ <div class="capc" id="capc"></div>
+</div></section>
+</div>
+<section class="band" id="next"><div class="in">
+ <div class="h2row"><p class="eb">Part 10</p><h2>Risks, confirmations before implementation, and the decisions requested</h2></div>
+ <div class="tw"><table class="stack" id="rk"></table></div>
+ <div class="two" style="margin-top:16px">
+  <div class="tw"><table class="stack" id="oq"></table></div>
+  <div class="panel"><h3>Decisions requested of the Board</h3><ol class="vlist" id="toBoard"></ol></div>
+ </div>
+ <h2 style="font-size:20px;margin-top:40px">Sources</h2>
+ <ol class="src" style="margin-top:12px">
+  <li>Amlak business case documents and summary workbook; Amlak marketplace investment concept paper; Capital Lite plan tracker; technology module costing.</li>
+  <li>CBUAE Finance Companies Regulation, Articles 10.1, 10.13, 10.14 and 18.7(k), as reported, for counsel to confirm.</li>
+  <li>PwC Worldwide Tax Summaries, UAE: transfer pricing disclosure above AED 40M; master and local file at AED 200M.</li>
+  <li>Crowe; Gulf News; Khaleej Times: tax group at 95% common ownership; transfer of tax losses at 75%.</li>
+  <li>Al Tamimi: related-party transactions of listed companies, board up to 5% of capital, general assembly above.</li>
+  <li>VARA Company Rulebook, Part IV: advance notice of material outsourcing; VARA may object.</li>
+  <li>Published fee schedules of VARA, DFSA, FSRA, DIFC, ADGM and DMCC.</li>
+  <li>FAB, 28 Feb 2022: 60% of Magnati sold to Brookfield, implied value up to USD 1.15bn.</li>
+  <li>BCG and HHL Leipzig: conglomerate discount of about 10 to 15% for US diversified companies.</li>
+  <li>Morgan Lewis and others: PDPL executive regulations pending.</li>
+  <li>OECD Transfer Pricing Guidelines, Chapter VII: 5% mark-up for low value-adding intra-group services.</li>
+  <li>Listed peer valuation medians by archetype: platform software, property portals, tokenization, specialist lenders and asset managers.</li>
+ </ol>
+</div></section>
+</main>
+<footer class="band"><div class="in">Prepared by DAO Proptech Consultants for the Board of Amlak Finance PJSC. Confidential. Not legal or tax advice; legal form, jurisdiction and licence routes are for counsel to confirm. Cap tables, reserves and tranche gates are proposals for the Board to confirm.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=v=>v>=1000?'AED '+(v/1000).toFixed(2)+'bn':'AED '+(v>=100?Math.round(v):v.toFixed(1))+'M';
+const S={view:'own',t:0,s:0,fee:10,disc:10,w:0,sv:0,opt:2};
+// ---------- criteria and options
+const CR=[['Risk ring-fencing','A failure or sanction in one venture stays there'],['Regulator fit','Each regulator sees one activity in one company'],['Room for partners','A bank, investor or technology partner can join one venture, or the platform, alone'],['OS value capture','The shared platform builds value Amlak owns and the market can price'],['Ease of sharing data','Customer data moves where it is needed, lawfully'],['Cost and overhead','Fewer companies, audits, boards and filings'],['Speed to Day 0','Approvals and set-up needed before launch'],['Control and governance load','Amlak keeps control with a board it can run'],['Cost to change later','People, data and contracts can move later without disrupting users or regulators']];
+const W=[[13.5,13.5,13.5,13.5,9,9,9,9,10],Array(9).fill(100/9),[9,9,9,9,9,18,18,9,10]];
+const OPT=[
+ {n:'One venture company',home:'The venture company itself',d:'All six business cases run as divisions of one company owned by Amlak.',sc:[1,1,1,2,5,5,4,5,1],pro:['Cheapest and simplest to run','Data stays in one company','One board, one set of accounts'],con:['A VARA licence regulates the whole company, portal included','No partner can invest in one venture alone','Splitting it later means a full restructuring']},
+ {n:'Two tiers: HoldCo runs the platform',home:'The HoldCo',d:'The HoldCo owns the OpCos and also employs the shared team and holds the data and IP, contracting its services to each OpCo.',sc:[5,5,4,5,3,3,4,4,2],pro:['One company owns and runs the platform','OS value pools where Amlak owns it directly','Each licence ring-fenced in its own OpCo'],con:['A platform breach or claim reaches the company holding every share','No outside equity in the platform alone without moving it out','Board costs mix with services charged to OpCos']},
+ {n:'Three tiers: HoldCo, platform company, OpCos',home:'The platform company',d:'The HoldCo holds shares only. A platform company under it employs the shared team, holds the data and IP, and contracts with each OpCo.',sc:[5,5,5,4,3,2,3,3,5],pro:['Platform risk kept away from the shareholdings','Team, entrepreneurs in residence and a technology partner can take equity in the platform alone','One clean outsourcing counterparty for every regulator'],con:['One more company from Day 0','Platform partners dilute Amlak\'s share of the OS','Platform and OpCo owners differ on the fee']},
+ {n:'Flat group under Amlak',home:'The OS company',d:'Amlak owns each OpCo and a separate OS company directly. The OS company employs the shared team and holds the data and IP.',sc:[4,3,4,2,3,3,2,4,3],pro:['No extra holding layer','Platform separate from each venture'],con:['Each holding needs its own CBUAE approval','The OS company is a cost centre beside the ventures, with no value pool above them','No single company for a strategic investor']}
+];
+const wscore=(o,w)=>o.sc.reduce((a,v,i)=>a+v*w[i],0)/5;
+$('#crit').innerHTML=`<thead><tr><th>Test</th><th>What it asks</th><th class="n">Proposed weight</th></tr></thead><tbody>${CR.map((c,i)=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td class="n num">${Math.round(W[0][i]*10)/10}%</td></tr>`).join('')}</tbody>`;
+const mini=k=>{const box=(x,y,w,l,f)=>`<rect x="${x}" y="${y}" width="${w}" height="22" rx="5" style="fill:${f||'var(--card)'};stroke:var(--line2)"/><text x="${x+w/2}" y="${y+15}" text-anchor="middle" font-size="10" style="fill:var(--ink);font-family:Inter,system-ui">${l}</text>`,ln=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1} L${x2} ${y2}" style="stroke:var(--ink3);fill:none"/>`;
+ let s=box(90,8,80,'Amlak','var(--bg)');
+ if(k===0){s+=ln(130,30,130,52)+box(40,52,180,'Venture company · 6 divisions','var(--blue2)')}
+ if(k===1){s+=ln(130,30,130,46)+box(85,46,90,'HoldCo · OS','var(--blue2)');[20,80,140,200].forEach((x,i)=>{s+=ln(130,68,x+20,90)+box(x,90,40,['P','T','F','I'][i])})}
+ if(k===2){s+=ln(130,30,130,40)+box(90,40,80,'HoldCo');s+=ln(130,62,60,74)+box(20,74,80,'Platform · OS','var(--blue2)');[120,165,210].forEach((x,i)=>{s+=ln(130,62,x+18,96)+box(x,96,36,['P','T','F'][i])})}
+ if(k===3){[10,62,114,166,218].forEach((x,i)=>{s+=ln(130,30,x+18,72)+box(x,72,36,['OS','P','T','F','I'][i],i?null:'var(--blue2)')})}
+ return `<svg viewBox="0 0 260 124" aria-hidden="true">${s}</svg>`};
+const REC=2;
+function renderOpts(){const w=W[S.w],sc=OPT.map(o=>wscore(o,w)),best=sc.indexOf(Math.max(...sc)),f1=v=>v.toFixed(1);
+ $('#opts').innerHTML=OPT.map((o,i)=>`<div class="op${i===REC?' win':''}">${mini(i)}<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h3>${esc(o.n)}</h3><span class="sc">${f1(sc[i])}</span></div><p class="sm mut">${esc(o.d)}</p><p class="sm"><b>Shared team, data and IP:</b> ${esc(o.home)}</p><ul class="pc p">${o.pro.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul class="pc c">${o.con.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${i===REC?'<span class="badge b-rule" style="width:fit-content">Recommended</span>':''}</div>`).join('');
+ const dots=n=>'●'.repeat(n)+'<s>'+'●'.repeat(5-n)+'</s>';
+ $('#optT').innerHTML=`<thead><tr><th>Test (weight)</th>${OPT.map((o,i)=>`<th${i===REC?' class="rec"':''}>${esc(o.n)}</th>`).join('')}</tr></thead><tbody>${CR.map((c,j)=>`<tr><td>${c[0]} <span class="xs">(${Math.round(w[j]*10)/10}%)</span></td>${OPT.map((o,i)=>`<td class="dots${i===REC?' rec':''}" aria-label="${o.sc[j]} of 5">${dots(o.sc[j])}</td>`).join('')}</tr>`).join('')}<tr><td><b>Weighted score out of 100</b></td>${sc.map((v,i)=>`<td class="num${i===REC?' rec':''}">${i===best?'<b>'+f1(v)+' · highest</b>':f1(v)}</td>`).join('')}</tr></tbody>`;
+ const a=sc[2],b=sc[1],cmp=Math.abs(a-b)<.05?'; the two are level':a>b?`, ${f1(a-b)} points ahead of the two-tier HoldCo at ${f1(b)}`:`; the two-tier HoldCo leads with ${f1(b)}, ${f1(b-a)} points ahead`;
+ $('#optNote').textContent=`Under this weighting the three-tier structure scores ${f1(a)}${cmp}. The scores barely separate the two, so the recommendation rests on one fact: the platform will take partners alongside Amlak, through its founding team, entrepreneurs in residence and a technology partner. A platform company formed at Day 0 lets them join the platform alone and keeps platform risk away from the shareholdings; moving the team, data and contracts into a new company later would mean notifying every user and re-papering outsourcing with each regulator. The single venture company fails the tests a regulated, partner-funded group depends on.`;}
+// ---------- limits
+const LAW=[['The HoldCo needs CBUAE clearance before Amlak can own it.','As a CBUAE finance company, Amlak may hold shares only in brokerage companies, money exchanges, UAE banks and finance companies, within 10% of capital funds each and 25% in total, and a subsidiary needs prior approval (Articles 10.13, 10.14 and 18.7(k), as reported). Pre-clearance for the whole group is gate zero.'],['The HoldCo and the platform company stay unregulated.','If either carried a VARA or CBUAE activity itself, that regulation would reach the whole group. The HoldCo holds shares and allocates capital; the platform company holds the IP, the data rights and the OS service. Both sit in DIFC or ADGM, for counsel to confirm.'],['Each regulated activity needs its own licensed company.','Tokenization needs a VARA-licensed company in Dubai outside DIFC, with custody in a distinct entity; funds need a DFSA or FSRA manager; retail financing runs on Amlak\'s licence as financier of record. Licences sit in the OpCos, never in the HoldCo or the platform company.'],['Every owner change above set levels needs regulator approval.','VARA approves controllers; DFSA thresholds are 10, 30 and 50%; CMA 30 and 50%. A change of ownership at the HoldCo is a change of controller at every regulated OpCo below it.'],['All money inside the group is Sharia compliant.','Amlak is a Sharia-compliant company: funding moves as equity or interest-free qard, never as interest-bearing loans, and no receivable is sold at a discount.'],['Personal data moves by consent and agreement.','Consent is the default legal basis under the PDPL, whose executive regulations are pending; DIFC and ADGM run their own data laws; CBUAE bans privacy tokens, so the design uses selective disclosure.'],['Amlak is a listed company with related-party rules.','Deals between Amlak and the ventures, and any deal with a major shareholder or its affiliates, need board approval up to 5% of Amlak\'s capital and general assembly approval above it. Above 50% ownership, a company is consolidated in Amlak\'s accounts.']];
+const TAX=[['At 95% or more, companies can file as one tax group.','The parent must own 95% of shares, votes and profit rights; companies on the 0% free zone regime cannot join.'],['At 75% or more, tax losses can move inside the group.','A loss-making OpCo\'s losses can offset a profitable company\'s income where there is 75% common ownership, without a tax group.'],['Every internal fee is priced at arm\'s length.','Corporate tax is 9% on both sides of an internal fee. A disclosure form is due once related-party transactions pass AED 40M a year; OS fees qualify for 0% only if the software meets the qualifying IP tests.']];
+const RULE=[['Day 0: Amlak owns 100% of the HoldCo; the HoldCo owns 80% of the platform company and 85% of each OpCo.','The platform company reserves 10% for its founding team and entrepreneurs in residence (EIR) and 10% for a technology partner. Each OpCo reserves 15% for its venture team and EIRs; the Investment OpCo\'s 15% is held by management.'],['The HoldCo keeps 75% or more of each company while it makes losses.','Keeps losses usable across the group and leaves room for one venture partner in each OpCo.'],['The HoldCo never falls below 50% plus one share without an Amlak Board decision.','Below that, the company leaves Amlak\'s consolidated accounts and the stake is remeasured.'],['Venture partners enter at OpCo level first.','Each prices one venture, leaves the platform whole and triggers one controller change, in one regulated company.'],['The HoldCo takes outside money once, after the platform has two external revenue lines.','A HoldCo investment is a controller change at every regulated company below it, so it happens once, with Amlak keeping 90%.'],['Partners and EIRs earn equity only for what they bring.','A technology partner, licence holder, funder, distributor or EIR receives equity from the reserves against a contribution valued independently and approved by the Board; otherwise they earn a fee or revenue share.'],['Balance-sheet capital sits beside the HoldCo.','Strategic capital and fund seed are valued at book; inside the HoldCo they would drag down the multiple of the platform.'],['Every company forms at Day 0 under one CBUAE clearance.','Amlak seeks clearance once for the whole group. Each company then draws its envelope in tranches at its own gates (for counsel to confirm).'],['Staff equity sits where the work is done.','Platform and venture teams hold equity in the company they build, through one employee trust per company so each register shows a single holder. The Sharia panel approves the form of each plan.']];
+const lc=(a,cls,lab)=>a.map(([h,p])=>`<div class="lc"><span class="badge ${cls} t">${lab}</span><b>${esc(h)}</b><p>${esc(p)}</p></div>`).join('');
+$('#limLaw').innerHTML=lc(LAW,'b-law','Law');$('#limTax').innerHTML=lc(TAX,'b-tax','Tax');$('#limRule').innerHTML=lc(RULE,'b-rule','Design rule');
+// ---------- entities and data
+const E={
+ reg:{n:'Regulators',x:140,y:56,w:230,ext:1},
+ amlak:{n:'Amlak Finance PJSC',x:500,y:56,w:250,parent:1},
+ out:{n:'Partners and investors',x:860,y:56,w:230,ext:1},
+ hold:{n:'Platform company',x:140,y:210,w:230},
+ hc:{n:'Amlak OS HoldCo',x:500,y:210,w:250},
+ cap:{n:'Capital vehicle',x:860,y:210,w:230},
+ portal:{n:'Portal OpCo',x:130,y:390,w:210},
+ tok:{n:'Tokenization OpCo',x:376,y:390,w:210},
+ fin:{n:'Financing OpCo',x:624,y:390,w:210},
+ inv:{n:'Investment OpCo',x:870,y:390,w:210},
+ cust:{n:'Customers, distribution partners and platform partners',x:500,y:548,w:950,ext:1,band:1}
+};
+const H=74,TS=[[0,'At formation'],[1,'With venture partners'],[2,'With a group investor']];
+const AUTH={hold:[11.0,19.8,27.9],portal:[24.2,44.1,64.6],tok:[13.2,26.4,40.4],fin:[22.0,39.7,56.6],inv:[8.8,15.4,24.2],cap:[6.6,11.0,16.2]};
+const DEPLOY=[50,150,300],SEED=[25,75,150];
+const REV={hold:[9.2,21.3,43.9],tok:[7.1,19.2,38.6],portal:[25.2,81.5,193.2],fin:[25.2,57.3,114.7],cap:[3.2,9.4,18.9],inv:[6.3,17.3,35.0]};
+const VAL={hold:[41,96,197],tok:[57,153,309],portal:[202,652,1545],fin:[76,172,344],cap:[53,163,328],inv:[38,104,210]};
+const ORDER=['hold','portal','tok','fin','inv','cap'],OPS=['portal','tok','fin','inv'];
+const NM={hold:'Platform company',portal:'Portal',tok:'Tokenization',fin:'Financing',inv:'Investment',cap:'Capital vehicle'};
+const ECOL={hc:'var(--e-hc)',hold:'var(--e-hold)',portal:'var(--e-portal)',tok:'var(--e-tok)',fin:'var(--e-fin)',inv:'var(--e-inv)',cap:'var(--e-cap)',capb:'var(--e-capb)'};
+const q=()=>S.t;
+const CAPS={hc:'HoldCo',hold:'Platform company',portal:'Portal',tok:'Tokenization',fin:'Financing',inv:'Investment',cap:'Capital vehicle'};
+const VP={portal:'Growth investor',tok:'Strategic partner',fin:'Partner bank'};
+const SHORT={'Team and EIR pool':'Pool','Technology partner reserve':'Reserve','Growth investor':'Investor','Strategic partner':'Partner','Partner bank':'Bank','Group investor':'Investor','Management':'Mgmt'};
+function cap(id,st){
+ if(id==='hc')return st<2?[['Amlak',100,'a']]:[['Amlak',90,'a'],['Group investor',10,'o']];
+ if(id==='cap')return[['Amlak',100,'a']];
+ if(id==='hold')return[['HoldCo',80,'h'],['Team and EIR pool',10,'p'],['Technology partner reserve',10,'r']];
+ if(id==='inv')return[['HoldCo',85,'h'],['Management',15,'p']];
+ return st<1?[['HoldCo',85,'h'],['Team and EIR pool',15,'p']]:[['HoldCo',76.5,'h'],[VP[id],10,'o'],['Team and EIR pool',13.5,'p']]}
+const amlakIn=(id,st)=>{const c=cap(id,st);if(id==='hc'||id==='cap')return c[0][1]/100;return c[0][1]/100*cap('hc',st)[0][1]/100};
+const lt=(id,st)=>Math.round(amlakIn(id,st)*1000)/10+'%';
+const HCOL={a:'var(--blue)',h:'#3E9B6E',o:'#B07D12',p:'var(--e-capb)',r:'#DFC42B'};
+const CORD=['hc',...ORDER];
+const renderPath=()=>{$('#path').innerHTML=`<thead><tr><th>Company</th>${TS.map(t=>`<th>${t[1]}</th>`).join('')}</tr></thead><tbody>${CORD.map(id=>`<tr><td><b>${CAPS[id]}</b></td>${TS.map(([st])=>`<td>${esc(cap(id,st).map(x=>x[0]+' '+x[1]+'%').join(', '))}</td>`).join('')}</tr>`).join('')}<tr><td><b>Amlak look-through</b></td>${TS.map(([st])=>`<td class="xs">${ORDER.map(id=>CAPS[id]+' '+lt(id,st)).join(' · ')}</td>`).join('')}</tr></tbody>`;};renderPath();
+// ---------- views
+const VIEWS={
+ own:{n:'Ownership',c:'var(--c-own)',read:'Who owns whom at the selected stage. Labels on the lines are the owner\'s share; the second line in each box is Amlak\'s look-through stake.',
+  pts:['<b>Amlak owns the HoldCo and the capital vehicle directly;</b> the HoldCo owns the platform company and the OpCos.','<b>The platform company keeps 10% for its founding team and entrepreneurs in residence and 10% for a technology partner,</b> each granted only against a contribution the Board approves.','<b>Venture partners join at OpCo level,</b> one per venture, each bringing funding, a licence or distribution.','<b>The HoldCo takes one group investor,</b> after the platform has two external revenue lines, and Amlak keeps 90%.']},
+ cash:{n:'Capital and cash',c:'var(--c-cash)',read:'How funding moves down and cash moves back up. Labels show each company\'s envelope in the selected case.',
+  pts:['<b>Amlak funds the HoldCo,</b> which releases each company\'s envelope in three tranches at its gates.','<b>Balance-sheet capital goes straight to the capital vehicle,</b> beside the HoldCo.','<b>Dividends flow up once a company has recovered its losses;</b> dividends between UAE companies are exempt from corporate tax.']},
+ rev:{n:'External revenue',c:'var(--c-rev)',read:'Who pays the group from outside. Year 5 revenue in the selected case appears under each company.',
+  pts:['<b>Customers and distribution partners pay the OpCos;</b> platform partners pay the platform company for access to the OS.','<b>The platform company\'s own revenue is partner subscriptions, checks and, later, licensing the OS to other markets.</b> This is the only OS revenue the market should value.','<b>Financing earns about a third of group revenue at Year 5;</b> the Portal brings the customers.']},
+ int:{n:'Internal flows',c:'var(--c-int)',read:'Money that moves inside the group. It is real cash and real tax, and it cancels when Amlak consolidates its accounts.',
+  pts:['<b>OpCos pay the platform company an OS fee and a shared services recharge</b> at arm\'s length.','<b>The OpCo that monetises a referred customer pays the acquiring OpCo a referral credit,</b> so the Portal is not left carrying every customer\'s acquisition cost.','<b>The Financing OpCo pays Amlak as financier of record,</b> a related-party fee.','<b>The HoldCo receives dividends only,</b> so it stays a clean holding company.']},
+ data:{n:'Data',c:'var(--c-data)',read:'What data moves, and on what basis. Arrows up carry consented records and proofs; arrows down carry verified identity and insights.',
+  pts:['<b>The customer consents once;</b> the platform company keeps one identity record and the consent ledger.','<b>Each OpCo stays controller of its own activity data,</b> and regulated client files stay with the OpCo of record.','<b>Proofs replace raw files where possible,</b> which is what the zero-knowledge proof design in the OS provides.']},
+ fn:{n:'Functions and costs',c:'var(--c-fn)',read:'What each company does and which cost heads it carries. Costs follow functions, so this view replaces a separate cost-flow chart.',
+  pts:['<b>The platform company builds once,</b> employs the shared team and entrepreneurs in residence, and runs finance, HR, legal and security for the group at cost plus 5%.','<b>OpCos carry their own marketing, CAC and venture teams,</b> and their own licences.','<b>The HoldCo holds shares and allocates capital.</b> Partnerships for scale sit with the platform company; partnerships for distribution sit with each OpCo.']},
+ lic:{n:'Licences and regulators',c:'var(--c-lic)',read:'Which regulator supervises which company. Labels name the licence or approval.',
+  pts:['<b>No activity licence sits at the HoldCo or the platform company;</b> the HoldCo holds controller approvals for the regulated companies below it.','<b>VARA supervises Tokenization, DFSA or FSRA the fund manager,</b> and CBUAE reaches Financing through Amlak as financier of record.','<b>The OS is material outsourcing for every regulated OpCo,</b> so the platform company\'s service agreement carries regulator audit rights.']}
+};
+const envX=s=>ORDER.filter(i=>i!=='cap').reduce((a,i)=>a+AUTH[i][s],0);
+const capX=s=>AUTH.cap[s]+DEPLOY[s]+SEED[s],regX=()=>Object.values(REGCAP).reduce((a,b)=>a+b,0);
+// options in Part 3: 0 one company, 1 two tiers, 2 three tiers (recommended), 3 flat group
+const pool=st=>st<2?[['Amlak',90,'a'],['Team and EIR pool',10,'p']]:[['Amlak',81,'a'],['Group investor',10,'o'],['Team and EIR pool',9,'p']];
+function capO(o,id,st){if(o===2)return cap(id,st);
+ if(o===0)return id==='hc'?pool(st):null;
+ if(o===1){if(id==='hc')return pool(st);if(id==='hold')return null;return cap(id,st)}
+ if(id==='hc')return null;return cap(id,Math.min(st,1)).map(x=>x[2]==='h'?['Amlak',x[1],'a']:x)}
+function amlakInO(o,id,st){const c=capO(o,id,st);if(!c)return id==='hc'?1:amlakInO(o,'hc',st);return c[0][0]==='Amlak'?c[0][1]/100:c[0][1]/100*amlakInO(o,'hc',st)}
+const cp=(id,st)=>capO(S.opt,id,st),ltO=(id,st)=>Math.round(amlakInO(S.opt,id,st)*1000)/10+'%',pctO=(id,st)=>{const c=cp(id,st);return c?c[0][1]+'%':''};
+const has=id=>!((id==='hold'&&S.opt<2)||(id==='hc'&&S.opt===3)),PL=()=>S.opt<2?'hc':'hold';
+const par=id=>{const o=S.opt;if(id==='hc')return'amlak';if(id==='hold')return o===2?'hc':'amlak';if(id==='cap')return o===0?'hc':'amlak';return o===3?'amlak':'hc'};
+const NAMES=o=>({hc:o===0?'Amlak venture company':o===1?'HoldCo, runs the platform':'Amlak OS HoldCo',hold:o===3?'OS company':'Platform company',portal:o===0?'Portal division':'Portal OpCo',tok:o===0?'Tokenization division':'Tokenization OpCo',fin:o===0?'Financing division':'Financing OpCo',inv:o===0?'Investment division':'Investment OpCo',cap:o===0?'Capital division':'Capital vehicle'});
+const SNAME=o=>({hc:o===0?'Venture company':o===1?'HoldCo and platform':'HoldCo',hold:o===3?'OS company':'Platform company',portal:'Portal',tok:'Tokenization',fin:'Financing',inv:'Investment',cap:'Capital vehicle'});
+function badges(v,id,st){const o=S.opt,s=S.s,pl=PL(),LT=i=>'Amlak '+ltO(i,st);
+ const ownB=i=>{const c=cp(i,st);if(!c)return['Division, no shares of its own','Economic share: '+LT(i)];const oth=c.slice(1).map(x=>(SHORT[x[0]]||x[0])+' '+x[1]).join(' · ');return[oth||'Wholly owned',(c[0][0]==='Amlak'?'':c[0][0]+' '+c[0][1]+' · ')+LT(i)]};
+ const OPB={
+  rev:id=>({portal:['Y5 '+fmt(REV.portal[s]),'Subscriptions, pages, data'],tok:['Y5 '+fmt(REV.tok[s]),'Issuance, admin, exit fees'],fin:['Y5 '+fmt(REV.fin[s]),'Arranging, servicing'],inv:['Y5 '+fmt(REV.inv[s]),'Subscription, management']})[id],
+  int:id=>o===0?['Cost allocation only',id==='fin'?'Pays Amlak record fee':'']:({portal:['Pays OS fee, recharge','Receives referral credits'],tok:['Pays OS fee, recharge','Pays referral credit'],fin:['Pays OS fee, referral credit','Pays Amlak record fee'],inv:['Pays OS fee, recharge','Earns management fee']})[id],
+  data:id=>o===0?['Same company record','Consent per purpose']:({portal:['Controller of listing data','Sends consented profiles'],tok:['VARA client records stay','Sends proofs of KYC'],fin:['Financing files stay','Sends proofs, outcomes'],inv:['Investor records stay','Sends proofs']})[id],
+  fn:id=>({portal:['Product squad, brokers','Bears CAC and marketing'],tok:['Issuance, MLRO, compliance','Bears licence and capital'],fin:['Origination, servicing','Bears credit and servicing team'],inv:['Fund operations','Bears fund administration']})[id],
+  lic:id=>{const b=({portal:['DET or free zone licence','DLD only if it brokers'],tok:['VARA issuer, broker-dealer','About AED 4.1M capital'],fin:['DFSA or FSRA arranging','Amlak CBUAE, HSA no objection'],inv:['DFSA 3C or FSRA manager','USD 25,000 to apply (DFSA)']})[id];return o===0?[b[0],'Held by the whole company']:b}};
+ if(v==='own'){if(id==='amlak')return['Listed on DFM',o===3?'Owns every company directly':o===0?'Owns the venture company':'Owns HoldCo and capital vehicle'];
+  if(id==='out'){if(st<1)return['None at formation',''];if(o===0)return['No partner can join one venture',st>=2?'Group investor: 10% of the company':''];if(o===3)return['Venture partners in three OpCos',st>=2?'No single company for a group investor':'Investor, partner and bank'];return['Venture partners in three OpCos',st>=2?'Group investor: 10% of the HoldCo':'Investor, partner and bank']}
+  if(id==='cust')return['',''];return ownB(id)}
+ if(v==='cash'){const tot=envX(s)+capX(s)+regX();
+  if(id==='amlak')return[o===3?'Funds each company directly':o===0?'Funds the venture company':'Funds HoldCo and vehicle',fmt(tot)+' committed'];
+  if(id==='out')return st<1?['No outside cash at formation','']:o===0?['Cash only into the whole company','']:['Partner cash into OpCos',st>=2&&o!==3?'and once into the HoldCo':''];
+  if(id==='hc')return o===0?['Holds every budget',fmt(tot)]:o===1?['Allocates '+fmt(envX(s)),'Builds the OS; releases tranches']:['Allocates '+fmt(envX(s)),'Releases tranches at gates'];
+  if(id==='hold')return[fmt(AUTH.hold[s])+' envelope','Builds and runs the OS'];
+  if(id==='cap')return o===0?['Capital '+fmt(DEPLOY[s]+SEED[s]),'Division budget']:['Capital '+fmt(DEPLOY[s]+SEED[s]),'Running cost '+fmt(AUTH.cap[s])];
+  if(OPS.includes(id))return[fmt(AUTH[id][s])+(o===0?' budget':' envelope'),o===0?'Division budget':o===3?'Funded by Amlak at gates':'40, 30, 30 at gates'];return['','']}
+ if(v==='rev'){if(id==='amlak')return['Consolidates external revenue',''];if(id===pl)return['Y5 '+fmt(REV.hold[s])+' platform revenue','Subscriptions, checks, licensing'];if(id==='hc')return['No operating revenue','Dividends from below'];
+  if(id==='cap')return['Y5 '+fmt(REV.cap[s]),'Return on capital'];if(id==='cust')return['Buyers, tenants, investors, brokers, developers, banks and platform partners',''];if(OPS.includes(id))return OPB.rev(id);return['','']}
+ if(v==='int'){if(id==='amlak')return['Receives financier-of-record fee',o===0?'':o===3?'Dividends from each company':'Dividends from the HoldCo'];
+  if(o===0){if(id==='hc')return['One company: cost allocations','No internal revenue'];if(id==='cap')return['Cost allocation only','']}
+  if(id===pl)return['Receives OS fees, recharges','At arm\'s length'];if(id==='hc')return['Receives dividends only','No internal fees'];if(id==='cap')return['Pays OS fee','Pays management fee'];if(OPS.includes(id))return OPB.int(id);return['','']}
+ if(v==='data'){if(id==='reg')return['UAE Pass, DLD, Open Finance','Connected once by the platform'];if(id===pl)return o===0?['Holds every record','Consent per purpose still applies']:['Identity record, consent ledger','Controller for identity only'];
+  if(id==='hc')return['Holds no customer data',''];if(id==='cap')return['Positions and fund records',''];if(id==='cust')return['Customers consent once; regulated files stay with the company of record',''];if(OPS.includes(id))return OPB.data(id);return['','']}
+ if(v==='fn'){if(id==='amlak')return['Board approvals, Sharia standard',''];if(id===pl)return o===0?['Shared team for every division','One board, one set of accounts']:o===1?['Holds shares, runs the platform','Shared team, EIRs, group services']:['Core build, data, security','Shared team, EIRs, group services'];
+  if(id==='hc')return['Holds shares, allocates capital','Group Board and governance'];if(id==='cap')return['Capital deployed, seed','Managed under mandate'];if(id==='cust')return['Partnerships for distribution, signed by each company',''];if(OPS.includes(id))return OPB.fn(id);return['','']}
+ if(v==='lic'){if(id==='reg')return['CBUAE, CMA, VARA, DFSA','FSRA, DLD, Federal Tax'];if(id==='amlak')return['CBUAE finance company',o===3?'Approval for each holding':'CMA listed'];
+  if(id==='hc')return o===0?['Holds every licence','VARA reaches the whole company']:o===1?['DIFC or ADGM company','Controller approvals, outsourcing']:['DIFC or ADGM holding company','Controller approvals'];
+  if(id==='hold')return['DIFC or ADGM technology company','Outsourcing notices to regulators'];if(id==='cap')return o===0?['Part of the company','Under the company licence']:['ADGM or DIFC SPV','USD 1,900 to register'];if(OPS.includes(id))return OPB.lic(id);return['','']}
+ return['','']}
+// geometry
+const hh=id=>E[id].band?26:H/2,top=id=>E[id].y-hh(id),bot=id=>E[id].y+hh(id),lft=id=>E[id].x-E[id].w/2,rgt=id=>E[id].x+E[id].w/2;
+function link(a,b,o=0,o2){o2=o2??o;const A=E[a],B=E[b];
+ if(Math.abs(A.y-B.y)<5){const dir=B.x>A.x;const x1=dir?rgt(a):lft(a),x2=dir?lft(b):rgt(b);return{d:`M${x1} ${A.y+o} L${x2+(dir?-6:6)} ${B.y+o}`,lx:(x1+x2)/2,ly:A.y+o-8}}
+ const down=B.y>A.y,y1=down?bot(a):top(a),y2=down?top(b):bot(b),x1=A.x+o,x2=B.x+o2,ym=(y1+y2)/2,y2e=y2+(down?-6:6);
+ return{d:`M${x1} ${y1} C ${x1} ${ym} ${x2} ${ym} ${x2} ${y2e}`,lx:x2,ly:down?y2-14:y2+18}}
+function edges(v,st){const o=S.opt,s=S.s,pl=PL(),L=[],add=(a,b,lab,x,y)=>{if(has(a)&&has(b))L.push({...link(a,b,x,y),lab})},spr=i=>pl==='hold'?-75+i*50:-90+i*60;
+ const topRoute=(a,b,lab)=>L.push({d:`M${E[a].x+(E[a].x>E[b].x?-60:60)} ${top(a)} C ${E[a].x+(E[a].x>E[b].x?-60:60)} 128 ${E[b].x+(E[b].x>E[a].x?-60:60)} 128 ${E[b].x+(E[b].x>E[a].x?-60:60)} ${top(b)-6}`,lab,lx:500,ly:124});
+ const toPortal=lab=>L.push({d:`M455 ${bot('amlak')} C 455 140 290 140 290 200 L290 296 C 290 326 130 326 130 ${top('portal')-6}`,lab,lx:130,ly:top('portal')-14});
+ const recFee=()=>L.push({d:`M660 ${top('fin')} C 660 150 700 56 ${rgt('amlak')+6} 56`,lab:'record fee',lx:700,ly:112});
+ if(v==='own'){if(o!==3)add('amlak','hc',pctO('hc',st));if(o!==0)add('amlak','cap','100%',120,0);if(o===2)add('hc','hold','80%');
+  if(o===3){add('amlak','hold',pctO('hold',st),-120,0);OPS.forEach((id,i)=>i?add('amlak',id,pctO(id,st),-45+i*30,0):toPortal(pctO(id,st)))}
+  if(o===1||o===2)OPS.forEach(id=>add('hc',id,pctO(id,st)));if(o===0){OPS.forEach(id=>add('hc',id,'division'));add('hc','cap','division')}}
+ if(v==='cash'){if(o===3){add('amlak','hold',fmt(AUTH.hold[s]),-120,0);add('amlak','cap',fmt(capX(s)),120,0);OPS.forEach((id,i)=>i?add('amlak',id,fmt(AUTH[id][s]),-45+i*30,0):toPortal(fmt(AUTH[id][s])))}
+  else{add('amlak','hc',fmt(o===0?envX(s)+capX(s):envX(s)));if(o!==0)add('amlak','cap',fmt(capX(s)),120,0);if(o===2)add('hc','hold',fmt(AUTH.hold[s]));OPS.forEach(id=>add('hc',id,fmt(AUTH[id][s]),-14,-14));if(o===0)add('hc','cap',fmt(capX(s)))}
+  if(o!==0){add('portal',par('portal'),'dividends',22,22);if(o!==3)add('hc','amlak','dividends',30,30)}}
+ if(v==='rev'){OPS.forEach(id=>add('cust',id,'',id==='portal'?-370:id==='tok'?-124:id==='fin'?124:370,0));
+  if(pl==='hold')L.push({d:`M14 ${top('cust')} L14 222 Q14 210 ${lft('hold')-6} 210`,lab:'subscriptions',lx:64,ly:300});else L.push({d:`M500 ${top('cust')} L500 ${bot('hc')+6}`,lab:'subscriptions',lx:500,ly:300})}
+ if(v==='int'){if(o!==0){OPS.forEach((id,i)=>add(id,pl,i===0?'OS fee, services':'',0,spr(i)));add('tok','portal','referral credit',-12,-12);
+   {const a=E.fin,p=E.portal;L.push({d:`M${a.x} ${bot('fin')} C ${a.x} 488 ${p.x} 488 ${p.x} ${bot('portal')+6}`,lab:'referral credit',lx:(a.x+p.x)/2,ly:478})}
+   if(pl==='hold')topRoute('cap','hold','OS fee');else add('cap','hc','OS fee');L.push({...link('cap','inv',20,20),lab:'mgmt fee'})}
+  recFee()}
+ if(v==='data'){OPS.forEach((id,i)=>{add(id,pl,i===0?(o===0?'same company record':'consented records'):'',-10,pl==='hold'?-80+i*40:-100+i*60);if(o!==0)add(pl,id,i===3?'verified identity':'',pl==='hold'?-60+i*40:-90+i*60,10)});add('reg',pl,'feeds',-8,-8);add(pl,'reg','',8,8)}
+ if(v==='fn'){OPS.forEach((id,i)=>add(pl,id,i===0?(o===0?'shared team':'shared services'):'',spr(i),0));if(pl==='hold')topRoute('hold','cap','shared services');else add('hc','cap',o===0?'shared team':'shared services');if(o===1||o===2)add('amlak','hc','oversight')}
+ if(v==='lic'){const lab={portal:'DET, DLD',tok:'VARA',fin:'DFSA or FSRA',inv:'DFSA or FSRA'};
+  add('reg','amlak',o===3?'CBUAE: approval per holding':'CBUAE, CMA',-20,-20);
+  if(o===0)add('reg','hc','VARA, DFSA, DET: whole company');
+  else{if(pl==='hold')add('reg','hold','outsourcing notice');else add('reg','hc','controller approvals, outsourcing');
+   L.push({d:`M250 ${bot('reg')} C 250 140 860 140 860 ${top('cap')-6}`,lab:'SPV',lx:700,ly:134});
+   OPS.forEach((id,i)=>{const xc=286+i*22,y0=44+i*9,x2=E[id].x;L.push({d:`M${rgt('reg')} ${y0} C ${xc} ${y0} ${xc} ${y0} ${xc} ${y0+30} L${xc} 290 C ${xc} 320 ${x2} 320 ${x2} ${top(id)-6}`,lab:lab[id],lx:x2,ly:top(id)-14})})}}
+ return L}
+const VIS0={own:['amlak','out','hc','hold','cap',...OPS],cash:['amlak','out','hc','hold','cap',...OPS],rev:['amlak','hc','hold','cap',...OPS,'cust'],int:['amlak','hc','hold','cap',...OPS],data:['reg','hc','hold','cap',...OPS,'cust'],fn:['amlak','hc','hold','cap',...OPS,'cust'],lic:['reg','amlak','hc','hold','cap',...OPS]};
+const vis=(v,id)=>VIS0[v].includes(id)&&has(id);
+const map=$('#map');
+function drawMap(){const v=S.view,st=q(),o=S.opt,col=VIEWS[v].c,NMo=NAMES(o);let g=`<defs><marker id="mk" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${col}"/></marker></defs>`;
+ if(o===0)g+=`<rect x="10" y="160" width="980" height="282" rx="16" style="fill:none;stroke:var(--line2);stroke-dasharray:6 5"/><text x="30" y="198" font-size="13" font-weight="650" style="fill:var(--ink2);font-family:Inter,system-ui">One legal company</text><text x="30" y="216" font-size="11.5" style="fill:var(--ink3);font-family:Inter,system-ui">Licences and liabilities shared</text>`;
+ const L=edges(v,st);g+=L.map(e=>`<path class="edge" d="${e.d}" style="stroke:${col}" marker-end="url(#mk)"/>`).join('');
+ g+=Object.entries(E).map(([id,e])=>{const hid=!vis(v,id),[b1,b2]=badges(v,id,st),nm=v==='data'&&id==='reg'?'Government and partners':(NMo[id]||e.n),cls=e.parent?'parent':e.ext?'ext':(o===0&&(OPS.includes(id)||id==='cap'))?'div':'co';const x0=e.x-e.w/2,dot=e.parent?'var(--ink)':e.ext?'var(--ink3)':ECOL[id];
+  if(e.band)return `<g class="node ext${hid?' hid':''}"><rect x="${x0}" y="${e.y-26}" width="${e.w}" height="52" rx="12"/><text x="${e.x}" y="${e.y-2}" text-anchor="middle" font-size="14" font-weight="650">${esc(nm)}</text><text class="s" x="${e.x}" y="${e.y+16}" text-anchor="middle" font-size="12">${esc(b1)}</text></g>`;
+  return `<g class="node ${cls}${hid?' hid':''}"><rect x="${x0}" y="${e.y-H/2}" width="${e.w}" height="${H}" rx="12"/><circle cx="${x0+16}" cy="${e.y-17}" r="5" style="fill:${dot}"/><text x="${x0+28}" y="${e.y-12}" font-size="14.5" font-weight="650">${esc(nm)}</text><text class="s" x="${x0+16}" y="${e.y+9}" font-size="11.5">${esc(b1)}</text><text class="s" x="${x0+16}" y="${e.y+26}" font-size="11.5">${esc(b2)}</text></g>`}).join('');
+ g+=L.filter(e=>e.lab).map(e=>`<text class="elab" x="${e.lx}" y="${e.ly}" text-anchor="middle" style="fill:${col}">${esc(e.lab)}</text>`).join('');
+ map.innerHTML=g;$('#vkey').innerHTML=`<i class="sq" style="border-color:${col};background:${col}"></i>${esc(VIEWS[v].n)} flow`;}
+// view widgets
+function widget(){const v=S.view,st=q(),s=S.s,W=$('#vW');
+ if(v==='own'){const SN=SNAME(S.opt),ids=CORD.filter(id=>has(id)&&cp(id,st));W.innerHTML=`<h3>Cap tables: ${TS[st][1].toLowerCase()}</h3><p class="xs" style="margin:4px 0 12px">${esc(OPT[S.opt].n)}. Dashed lines at 50%, 75% and 95%.</p><div class="ct">${ids.map(id=>{const c=cp(id,st);return `<span>${SN[id]}</span><div class="bar" role="img" aria-label="${esc(c.map(x=>x[0]+' '+x[1]+'%').join(', '))}">${c.map(x=>`<i style="width:${x[1]}%;background:${HCOL[x[2]]}" title="${esc(x[0])} ${x[1]}%"></i>`).join('')}${[50,75,95].map(t=>`<span class="th" style="left:${t}%"></span>`).join('')}</div><span class="num sm">Amlak ${Math.round(amlakInO(S.opt,id,st)*100)}%</span>`}).join('')}</div><div class="keys">${[['Amlak','a'],['HoldCo','h'],['Partner or investor','o'],['Team and EIR pool','p'],['Technology partner reserve','r']].map(([l,k])=>`<span><i style="background:${HCOL[k]}"></i>${l}</span>`).join('')}</div>${S.opt===0?'<p class="note">The divisions have no shares of their own, so a partner can only join the whole company.</p>':S.opt===3?'<p class="note">With no holding company, a group investor has no single company to invest in.</p>':''}`;return}
+ if(v==='cash'){const rows=ORDER.map(id=>[CAPS[id],AUTH[id][s],(REGCAP[id]||0)+(id==='cap'?DEPLOY[s]+SEED[s]:0),ECOL[id]]),mx=Math.max(...rows.map(r=>r[1]+r[2]));
+  W.innerHTML=`<h3>What Amlak commits, by company</h3><p class="xs" style="margin:4px 0 12px">AED M, ${['Capital-light','Moderate','Accelerated'][s]} case. Solid: operating envelope. Light: capital held or deployed, which is recoverable.</p>${rows.map(([n,e,c,col])=>`<div class="hb"><span>${n}</span><div class="bar"><i style="width:${e/mx*100}%;background:${col}"></i><i style="width:${c/mx*100}%;background:${col};opacity:.35"></i></div><span class="num sm" style="text-align:right">${fmt(e+c)}</span></div>`).join('')}<p class="note">Each envelope is released 40% at formation, 30% at first revenue and 30% at the growth gate. Regulatory capital is held in the licensed company; balance-sheet capital is deployed by the capital vehicle.</p>`;return}
+ if(v==='rev'){W.innerHTML=`<h3>Year 5 external revenue, all three cases</h3><div class="tw" style="margin-top:12px"><table><thead><tr><th>Company</th><th class="n">Capital-light</th><th class="n">Moderate</th><th class="n">Accelerated</th></tr></thead><tbody>${ORDER.map(id=>`<tr><td>${NM[id]}</td>${REV[id].map((x,i)=>`<td class="n num"${i===s?' style="font-weight:650"':''}>${x.toFixed(1)}</td>`).join('')}</tr>`).join('')}<tr><td><b>Group</b></td>${[0,1,2].map(i=>`<td class="n num"><b>${ORDER.reduce((a,id)=>a+REV[id][i],0).toFixed(1)}</b></td>`).join('')}</tr></tbody></table></div><p class="note">AED M, from the business case documents. These are the only revenues Amlak reports; internal fees are excluded.</p>`;return}
+ if(v==='int'){W.innerHTML=`<h3>Move the OS fee and watch the group</h3><label for="fee" class="sm" style="font-weight:600;display:block;margin-top:10px">OS fee: <span id="feeV" class="num"></span> of OpCo revenue, Year 5</label><input id="fee" type="range" min="0" max="20" step="1" value="${S.fee}" style="margin:8px 0 12px"><div id="rv"></div>`;$('#fee').addEventListener('input',e=>{S.fee=+e.target.value;fees()});fees();return}
+ if(v==='data'){W.innerHTML=`<h3>Data rules built into the agreements</h3><div class="tw" style="margin-top:12px"><table class="stack"><thead><tr><th>Data</th><th>Held by</th><th>Shared with the group as</th></tr></thead><tbody>${[['Identity and consent','Platform company','The record itself, by consent'],['Listings and broker activity','Portal OpCo','Consented profiles, aggregated demand'],['Token holders and KYC files','Tokenization OpCo','Proof that KYC passed'],['Financing files','Financing OpCo','Proof of approval and outcome'],['Investor and fund records','Investment OpCo','Proofs and aggregates'],['Partner and government feeds','Platform company','Verified checks to each OpCo']].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;return}
+ if(v==='fn'){const R=[['Set-up','Own company','Own company, outsourcing agreements','Own company','SPV'],['Build (technology x3)','','Core OS','Venture modules on the OS',''],['HR','Board only','Shared team, EIRs, group functions','Venture team','Managed under mandate'],['Opex and admin','Board and audit','Shared services, recharged at cost plus 5%','Pays the recharge','Pays a management fee'],['Marketing and growth','','Brand rules, platform partners','Budget and CAC',''],['Licensing','Controller approvals','Company licence','Activity licence and capital','SPV licence']];
+  W.innerHTML=`<h3>Cost heads by company</h3><div class="tw" style="margin-top:12px"><table class="stack"><thead><tr><th>Cost head</th><th>HoldCo</th><th>Platform company</th><th>OpCos</th><th>Capital vehicle</th></tr></thead><tbody>${R.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Amounts per head and company are in Part 5.</p>`;return}
+ if(v==='lic'){const R=[['HoldCo','DIFC or ADGM holding company','DIFC about USD 8,000 to incorporate, USD 12,000 a year; ADGM USD 5,000 and USD 5,000'],['Platform company','DIFC or ADGM technology company','As for the HoldCo; material outsourcing notices to each regulator of a regulated OpCo'],['Portal','DET or free zone; DLD if it brokers','DMCC AED 12,075 to register, AED 22,110 a year'],['Tokenization','VARA issuer and broker-dealer','AED 100,000 to apply per main activity; AED 200,000 a year each; issuer capital the higher of AED 1.5M or 2% of reserve assets'],['Financing','DFSA or FSRA arranging; Amlak no objections','DFSA about USD 15,000 and USD 20,000 a year; FSRA USD 15,000 and USD 15,000'],['Investment','DFSA 3C or FSRA manager','DFSA USD 25,000 to apply; FSRA USD 10,000 and USD 10,000, capital USD 50,000'],['Capital vehicle','ADGM or DIFC SPV','ADGM USD 1,900 to register, USD 1,400 a year']];
+  W.innerHTML=`<h3>Licence cost by company</h3><div class="tw" style="margin-top:12px"><table class="stack"><thead><tr><th>Company</th><th>Licence</th><th>Published fees and capital</th></tr></thead><tbody>${R.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Routes as reported, for counsel. Every company also carries audit, insurance and government relations costs.</p>`}}
+function fees(){const s=S.s,f=S.fee/100;$('#feeV').textContent=S.fee+'%';
+ const ops=['portal','tok','fin','inv','cap'],opRev=ops.reduce((a,i)=>a+REV[i][s],0),hx=REV.hold[s],fee=opRev*f,grp=opRev+hx;
+ const rows=[['OpCo external revenue',opRev,'var(--e-portal)'],['Platform external revenue',hx,'var(--e-hold)'],['Internal OS fees',fee,'var(--c-int)'],['Platform revenue in its own accounts',hx+fee,'#DFC42B'],['Group revenue Amlak reports',grp,'var(--ink)']],mx=Math.max(...rows.map(r=>r[1]),1);
+ $('#rv').innerHTML=rows.map(([l,v,c])=>`<div class="hb"><span>${l}</span><div class="bar"><i style="width:${v/mx*100}%;background:${c}"></i></div><span class="num sm" style="text-align:right">${fmt(v)}</span></div>`).join('')+`<div class="kpis"><div class="kpi"><b>${fmt(grp)}</b><span>Group revenue, unchanged by the fee</span></div><div class="kpi"><b>${fmt(hx+fee)}</b><span>Platform company revenue in its own accounts</span></div></div><p class="note">The fee moves profit between companies and leaves group revenue and EBITDA unchanged. A transfer pricing study sets it at arm's length before any partner joins, so partners in the platform and in the OpCos accept it on the same basis.</p>`}
+function renderView(){const v=VIEWS[S.view],o=OPT[S.opt],sc=wscore(o,W[0]);$('#vTitle').textContent=v.n+': '+TS[S.t][1].toLowerCase();$('#vRead').textContent=v.read;
+ $('#vPts').innerHTML=S.opt===REC?v.pts.map(p=>`<li>${p}</li>`).join(''):[`<b>${esc(o.n)}, ${sc.toFixed(1)} on the proposed weights.</b> ${esc(o.d)}`,...o.pro.map(x=>`<b>For:</b> ${esc(x)}`),...o.con.map(x=>`<b>Against:</b> ${esc(x)}`)].map(p=>`<li>${p}</li>`).join('');drawMap();widget();if(S.opt!==REC&&S.view!=='own')$('#vW').insertAdjacentHTML('afterbegin','<p class="xs" style="margin-bottom:8px">This panel shows the recommended three-tier structure.</p>')}
+$('#tabs').innerHTML=Object.entries(VIEWS).map(([k,v],i)=>`<button role="tab" aria-selected="${i===0}" data-v="${k}"><i style="background:${v.c}"></i>${v.n}</button>`).join('');
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;$('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));renderView()});
+$('#tabs').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=[...$('#tabs').children],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length];n.focus();n.click()});
+$('#tsel').innerHTML=TS.map((t,i)=>`<button aria-pressed="${i===0}" data-v="${i}">${t[1]}</button>`).join('');
+const seg=(sel,fn)=>$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(sel).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.v)});
+seg('#tsel',v=>{S.t=v;renderView()});seg('#osel',v=>{S.opt=v;renderView()});seg('#scen',v=>{S.s=v;renderView()});seg('#wset',v=>{S.w=v;renderOpts()});seg('#scen2',v=>{S.sv=v;renderValue()});
+// ---------- valuation
+$('#vstory').innerHTML=`<thead><tr><th>Step</th><th>The point</th><th>Evidence</th></tr></thead><tbody>${[['1 Value each company on its own metric','A portal, a tokenization platform and a lender are priced differently by the market, so each company carries the multiple of its archetype.','Listed peer medians: Core OS 4.5x revenue; Portal and Tokenization 8x revenue; Financing 3x revenue; Investment 15x EBITDA; capital vehicle 1.0x book'],['2 Value only external OS revenue at the platform company','Internal fees are already inside the OpCos\' revenue; valuing them again at the platform would count the same money twice.','Core OS case: partner subscriptions and check fees only'],['3 Add up Amlak\'s share, less a holding discount','Amlak owns each part through the cap tables; the market applies a discount to groups, which disciplined gates reduce.','Look-through stakes from Part 9; about 10 to 15% discount in US studies'],['4 Show what the OS adds','The OS spreads one customer acquisition cost over several products, shares one identity record and data layer, and earns its own external fees.','Each venture module costs 32 to 40% less to build on the OS than alone (technology costing); CAC and LTV in Part 7'],['5 Make each part visible to the market','While Amlak controls a company, a priced partner investment is an equity transaction with no profit booked, and it publishes a price. Selling control remeasures the retained stake.','FAB sold 60% of Magnati to Brookfield at an implied value of up to USD 1.15bn and kept 40% (2022)']].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td class="sm mut">${esc(r[2])}</td></tr>`).join('')}</tbody>`;
+function renderValue(){const s=S.sv,st=2,d=S.disc/100;$('#discV').textContent=S.disc+'%';
+ const VV=vAdj(s),gross=ORDER.reduce((a,i)=>a+VV[i],0),att=ORDER.reduce((a,i)=>a+VV[i]*amlakIn(i,st),0),net=att*(1-d),mx=Math.max(...ORDER.map(i=>VV[i]));
+ $('#sotp').innerHTML=ORDER.map(i=>`<div class="hb"><span>${NM[i]} <span class="xs">· Amlak ${Math.round(amlakIn(i,st)*100)}%</span></span><div class="bar"><i style="width:${VV[i]*amlakIn(i,st)/mx*100}%;background:${ECOL[i]}"></i><i style="width:${VV[i]*(1-amlakIn(i,st))/mx*100}%;background:${ECOL[i]};opacity:.3"></i></div><span class="num sm" style="text-align:right">${fmt(VV[i])}</span></div>`).join('')+`<div class="kpis"><div class="kpi"><b>${fmt(gross)}</b><span>Sum of the parts, 100%</span></div><div class="kpi"><b>${fmt(att)}</b><span>Amlak's look-through share</span></div><div class="kpi"><b>${fmt(net)}</b><span>After a ${S.disc}% holding discount</span></div><div class="kpi"><b>${fmt(gross-att)}</b><span>Held by partners, teams and the group investor</span></div></div><p class="note">Ownership with every partner and reserve in place. Faded bar: value held by partners, teams and investors. Cash invested by a group investor is not counted.</p>`}
+$('#disc').addEventListener('input',e=>{S.disc=+e.target.value;renderValue()});
+$('#mile').innerHTML=[['Day 0','Plan approved','The Board approves the structure and the capital commitment; the plan is disclosed as Amlak\'s listing rules require.'],['Gate 1','First revenue','Portal and platform earn; KPIs reported per company.'],['Gate 2','First outside price','Venture partners in the Portal and Financing each price one venture.'],['Gate 3','Group price','One group investor in the HoldCo prices the platform and the whole group.'],['Gate 4','Sum of the parts','Each part valued on its own metric; a listing or sale option for the Portal.']].map(([w,b,p])=>`<div class="ms"><span class="w">${w}</span><i></i><b>${b}</b><p>${p}</p></div>`).join('');
+$('#must').innerHTML=['<b>An anchor developer channel</b> sends buyers to the Portal on agreed terms.','<b>Counsel confirms</b> the holding structure, Article 10.13 and the financier-of-record route.','<b>A pilot</b> proves the cost to win a customer and the products each customer takes.','<b>Bank and takaful term sheets</b> back the Financing OpCo.','<b>DLD confirms the third-party route</b> for tokenization before it is presented as live.'].map(x=>`<li>${x}</li>`).join('');
+// ---------- risks, questions, client line
+const RK=[['Amlak may not hold the HoldCo while it keeps its CBUAE licence','H','H','CBUAE pre-clearance for the whole group before formation; counsel to advise on a dedicated holding vehicle if needed'],['Each HoldCo ownership change is a controller change at every regulated OpCo','H','M','Partners enter at OpCo level; one group investor at the HoldCo, pre-cleared'],['Six companies formed at Day 0 carry overhead before the first customer','M','M','Envelopes released in tranches at each company\'s gates; shared services from the platform keep each OpCo lean'],['Shared data breaches law or customer trust','M','H','Consent ledger, processing agreements, proofs in place of raw files'],['An OS outage stops every OpCo, or a regulator objects to the outsourcing','M','H','Service levels, regulator audit rights, recovery site, exit plan; early notice to VARA'],['Internal revenue overstates group revenue','M','H','Board reporting shows consolidated external revenue only'],['Partner and team reserves granted below value','M','M','Grants only against a contribution valued independently and approved by the Board'],['Minority partners contest fees, referral credits and roadmap','M','M','Transfer pricing study and intercompany agreements fixed before any partner joins']];
+$('#rk').innerHTML=`<thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr></thead><tbody>${RK.map(r=>`<tr><td>${esc(r[0])}</td>${[r[1],r[2]].map(x=>`<td><span class="lv ${x}">${{H:'High',M:'Medium',L:'Low'}[x]}</span></td>`).join('')}<td>${esc(r[3])}</td></tr>`).join('')}</tbody>`;
+const OQ=[['CBUAE view on Articles 10.13 and 18.7(k)','Amlak counsel'],['HoldCo and platform company jurisdiction and legal form','Counsel'],['Tokenization licence route and custody','Counsel and VARA'],['Amlak as financier of record: wakala, outsourcing, related party','Counsel and Sharia adviser'],['CAC and LTV values per stakeholder group','Amlak management'],['Valuation basis for grants from the partner and team reserves','Independent valuer, for the Board'],['OS fee rate and shared services mark-up','Tax adviser']];
+$('#oq').innerHTML=`<thead><tr><th>Confirmation before implementation</th><th>Owner</th></tr></thead><tbody>${OQ.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#toBoard').innerHTML=['<b>Approve the design principles</b> in Part 1 as the basis for counsel\'s work.','<b>Approve the three-tier structure</b> and authorise the CBUAE pre-clearance request for the whole group.','<b>Approve the capital commitment</b> for the selected case, released in tranches at each company\'s gates.','<b>Approve the reserves</b> in the platform company and the OpCos, with every grant subject to Board approval.','<b>Adopt the valuation approach</b>: each company on its own metric, external revenue only, on Amlak\'s look-through share.'].map(x=>`<li>${x}</li>`).join('');
+// ================= financial model: whiteboard priorities 1 to 4 =================
+const F={seq:'parallel',step:'y',coA:'group',coB:'group',preset:0};
+const NQ=20,FXR=3.6725,usd=k=>k*1000*3*FXR/1e6;
+const STARTS={staged:{hold:0,portal:0,tok:1,fin:3,inv:8,cap:10},parallel:{hold:0,portal:0,tok:0,fin:0,inv:0,cap:0}};
+const TTRQ={hold:2,portal:2,tok:3,fin:3,inv:4,cap:3};
+const CONT=[.2,.2,.1];
+const BUILD={portal:usd(40),tok:usd(81.25),fin:usd(60),inv:usd(71.25),cap:usd(50)};
+const SHARED={portal:usd(37.5),tok:usd(40),fin:usd(42),inv:usd(40),cap:usd(35)};
+const ALONE={portal:usd(68.75),tok:usd(118.75),fin:usd(95),inv:usd(107.5),cap:usd(85)};
+const SETUP={hold:.30,portal:.15,tok:.35,fin:.35,inv:.30,cap:.10};
+const LICAPP={hold:.029,portal:.012,tok:.15,fin:.055,inv:.092,cap:.007};
+const LICANN={hold:.044,portal:.022,tok:.40,fin:.073,inv:.055,cap:.005};
+const REGCAP={hold:0,portal:0,tok:4.1,fin:.18,inv:.18,cap:0};
+const SPLIT={hold:[.6,.3,.1],tok:[.45,.25,.3],fin:[.5,.25,.25],inv:[.6,.25,.15],cap:[.65,.3,.05]};
+const STREAMS={
+ hold:[['Partner subscriptions',.75,'40, 70 or 110 organisations join a year at AED 5,000 to 8,333 a month; 10% churn'],['Verification and check fees',.25,'0.5M to 2M identity and property checks a year at AED 6']],
+ portal:[['Agency subscriptions',.55,'Packages at about half the leading portals\' price, rising to two thirds'],['Developer pages and advertising',.20,'Project pages and campaigns for developers'],['Premium listings and data',.15,'Premium placements, data points and data packs'],['Referral and partner revenue',.10,'Lead value and partner revenue, such as finance referrals']],
+ tok:[['Issuance fees',.62,'3% upfront (2% buyer, 1% issuer) on AED 150M, 400M or 800M tokenized a year'],['Administration fees',.36,'0.5% a year on assets outstanding'],['Exit fees',.02,'1% on the 10% of holdings resold']],
+ fin:[['Arrangement fees',.25,'1% of new financing, AED 0.6B, 1.5B or 3.0B a year'],['Bank placement fees',.42,'0.75% on AED 1.5B, 3.0B or 6.0B placed with partner banks'],['Servicing and platform fees',.33,'0.3% servicing and 0.25% investor platform fee a year on amounts outstanding']],
+ inv:[['Subscription fees',.36,'1.5% on AED 150M, 400M or 800M of new assets a year'],['Management fees',.64,'1.0% a year on assets under management']],
+ cap:[['Return on capital',.90,'5.75% on capital deployed (AED 50M, 150M or 300M)'],['Anchor fees',.10,'1% anchor fee on positions taken']]};
+const HEADS=[['setup','Set-up'],['build','Build (technology x3)'],['lic','Licensing'],['hr','HR'],['opex','Opex and admin'],['mkt','Marketing and growth']];
+const HC={setup:'#AEAEAE',build:'#0C653A',lic:'#8A6D00',hr:'#3E9B6E',opex:'#7C8A84',mkt:'#DFC42B'};
+const SCOL=['#0C653A','#3E9B6E','#DFC42B','#B07D12'];
+const sig=y=>1/(1+Math.exp(-1.2*(y-2.5)));
+const Z=()=>Array(NQ).fill(0),add2=(a,b)=>a.map((v,i)=>v+b[i]),sumA=(a,i0=0,i1=NQ-1)=>a.slice(i0,i1+1).reduce((x,y)=>x+y,0);
+function comp(c,s,seq){const st=STARTS[seq][c],ttr=TTRQ[c],f=k=>k<ttr?0:sig((k-ttr+.5)/4),s16=[16,17,18,19].reduce((a,k)=>a+f(k),0);
+ const rev=Z(),cost={},reg=Z(),bal=Z(),fund=Z();HEADS.forEach(([h])=>cost[h]=Z());
+ const core=AUTH[c][s]/(1+CONT[s]),buildTot=c==='hold'?Object.values(SHARED).reduce((a,b)=>a+b,0):BUILD[c],lic3=LICAPP[c]+3*LICANN[c],fixed=SETUP[c]+buildTot+lic3;
+ let hr,opex,mkt;if(c==='portal'){hr=.15*core;mkt=.6*core;opex=core-hr-mkt-fixed}else{const rem=core-fixed;[hr,opex,mkt]=SPLIT[c].map(x=>x*rem)}
+ const wr=Array.from({length:12},(_,k)=>.6+.8*k/11),wrs=wr.reduce((a,b)=>a+b,0),wm=Array.from({length:12},(_,k)=>k<ttr?.4:1),wms=wm.reduce((a,b)=>a+b,0);
+ const put=(h,q,v)=>{if(q>=0&&q<NQ)cost[h][q]+=v};
+ put('setup',st,SETUP[c]);
+ if(c==='hold')Object.entries(SHARED).forEach(([o,v])=>{const q0=STARTS[seq][o];put('build',q0,v/2);put('build',q0+1,v/2)});else{put('build',st,BUILD[c]/2);put('build',st+1,BUILD[c]/2)}
+ put('lic',st,LICAPP[c]);let last={hr:0,opex:0,mkt:0};
+ for(let k=0;st+k<NQ;k++){const q=st+k;rev[q]=REV[c][s]*f(k)/s16;if(k%4===0)put('lic',q,LICANN[c]);
+  if(k<12){const a=hr*wr[k]/wrs,b=opex*wr[k]/wrs,m=mkt*wm[k]/wms;put('hr',q,a);put('opex',q,b);put('mkt',q,m);if(k===11)last={hr:a,opex:b,mkt:m}}
+  else{const l=last.hr+last.opex+last.mkt,run=l*1.025**(k-11),tot=Math.max(run,.6*rev[q]),sc=tot/l;['hr','opex','mkt'].forEach(h=>put(h,q,last[h]*sc))}}
+ if(st<NQ)reg[st]=REGCAP[c];
+ if(c==='cap'){if(st<NQ)bal[st]+=DEPLOY[s]*.5;if(st+4<NQ)bal[st+4]+=DEPLOY[s]*.5;const qs=Math.max(STARTS[seq].inv+TTRQ.inv,st);if(qs<NQ)bal[qs]+=SEED[s]}
+ [[st,.4],[st+ttr,.3],[st+6,.3]].forEach(([q,x])=>{if(q<NQ)fund[q]+=AUTH[c][s]*x});
+ for(let q=0;q<NQ;q++)fund[q]+=reg[q]+bal[q];
+ const tc=Array.from({length:NQ},(_,q)=>HEADS.reduce((a,[h])=>a+cost[h][q],0));
+ return{c,st,ttr,rev,cost,tc,reg,bal,fund,env:{setup:SETUP[c],build:buildTot,lic:lic3,hr,opex,mkt,cont:AUTH[c][s]-core,total:AUTH[c][s],regcap:REGCAP[c],balcap:c==='cap'?DEPLOY[s]+SEED[s]:0}}}
+const MC={};
+function model(s=S.s,seq=F.seq){const key=s+seq;if(MC[key])return MC[key];const co={};ORDER.forEach(c=>co[c]=comp(c,s,seq));
+ const g={rev:Z(),tc:Z(),reg:Z(),bal:Z(),fund:Z(),cost:{}};HEADS.forEach(([h])=>g.cost[h]=Z());
+ ORDER.forEach(c=>{const x=co[c];['rev','tc','reg','bal','fund'].forEach(k=>g[k]=add2(g[k],x[k]));HEADS.forEach(([h])=>g.cost[h]=add2(g.cost[h],x.cost[h]))});
+ return MC[key]={co,g}}
+const ent=(m,id)=>id==='group'?m.g:m.co[id];
+const cum=a=>{let t=0;return a.map(v=>t+=v)};
+const agg=a=>F.step==='y'?[0,1,2,3,4].map(y=>sumA(a,y*4,y*4+3)):a;
+const xl=()=>['Year 1','Year 2','Year 3','Year 4','Year 5'];
+const yl=q=>'Year '+(Math.floor(q/4)+1);
+const fm=v=>(v<0?'-':'')+(Math.abs(v)>=1000?(Math.abs(v)/1000).toFixed(2)+'bn':(Math.abs(v)>=100?Math.round(Math.abs(v)):Math.abs(v).toFixed(1))+'M');
+const fa=v=>'AED '+fm(v);
+const NMF={group:'Group',hold:'Platform company',portal:'Portal',tok:'Tokenization',fin:'Financing',inv:'Investment',cap:'Capital vehicle'};
+// chart
+function chart(svg,o){if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const L=o.labels,n=L.length,pl=W<520?42:54,pr=10,pt=14,pb=26,bw=(W-pl-pr)/n;
+ const pos=Array(n).fill(0),neg=Array(n).fill(0);(o.stacks||[]).forEach(st=>st.vals.forEach((v,i)=>{if(v>=0)pos[i]+=v;else neg[i]+=v}));
+ const lv=(o.lines||[]).flatMap(l=>l.vals);let mx=Math.max(0,...pos,...lv),mn=Math.min(0,...neg,...lv);if(mx===mn)mx=mn+1;const pd=(mx-mn)*.06;mx+=pd;if(mn<0)mn-=pd;
+ const y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb),raw=(mx-mn)/4,mag=10**Math.floor(Math.log10(raw)),stp=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=raw);
+ let g='';for(let t=Math.ceil(mn/stp)*stp;t<=mx;t+=stp){const yy=y(t);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" style="stroke:var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="11" style="fill:var(--ink3)">${Math.abs(t)>=1000?(t/1000).toFixed(1)+'bn':+t.toFixed(1)}</text>`}
+ g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" style="stroke:var(--ink3)"/>`;
+ for(let i=0;i<n;i++){let ap=0,an=0;const x=pl+i*bw+bw*.14,w=bw*.72;(o.stacks||[]).forEach(st=>{const v=st.vals[i];if(!v)return;let y1,y2;if(v>0){y1=y(ap+v);y2=y(ap);ap+=v}else{y1=y(an);y2=y(an+v);an+=v}g+=`<rect x="${x}" y="${y1}" width="${w}" height="${Math.max(0,y2-y1)}" style="fill:${st.color}"><title>${esc(st.name)}: ${fa(v)}</title></rect>`});
+  if(L[i])g+=`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="11" style="fill:var(--ink3)">${L[i]}</text>`}
+ (o.lines||[]).forEach(l=>{const pts=l.vals.map((v,i)=>`${pl+i*bw+bw/2},${y(v)}`).join(' ');g+=`<polyline points="${pts}" style="fill:none;stroke:${l.color};stroke-width:2.2${l.dash?';stroke-dasharray:6 5':''}"/>`;l.vals.forEach((v,i)=>{g+=`<circle cx="${pl+i*bw+bw/2}" cy="${y(v)}" r="${n>10?2:3.5}" style="fill:${l.color}"><title>${esc(l.name)}: ${fa(v)}</title></circle>`})});
+ g+=`<text x="${pl}" y="${pt-3}" font-size="11" style="fill:var(--ink3)">AED M</text>`;svg.innerHTML=g}
+const keys=(el,arr)=>{$(el).innerHTML=arr.map(([n,c,line])=>`<span><i style="background:${c};${line?'height:3px;border-radius:2px':''}"></i>${esc(n)}</span>`).join('')};
+const chips=(el,cur,fn)=>{$(el).innerHTML=['group',...ORDER].map(id=>`<button aria-pressed="${id===cur}" data-v="${id}">${NMF[id]}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v)}};
+// valuation adjusted to the sequence
+function vAdj(s){const m=model(s,F.seq),o={};ORDER.forEach(c=>{const own=REV[c][s],grp=sumA(m.co[c].rev,16,19);o[c]=c==='cap'||!own?VAL[c][s]:VAL[c][s]*Math.min(1,grp/own)});return o}
+function valueNet(s){const V=vAdj(s);return ORDER.reduce((a,i)=>a+V[i]*amlakIn(i,20),0)*(1-S.disc/100)}
+// dashboard
+function renderDash(){const s=S.s,m=model(),g=m.g,commit=ORDER.reduce((a,c)=>a+AUTH[c][s],0)+DEPLOY[s]+SEED[s]+Object.values(REGCAP).reduce((a,b)=>a+b,0);
+ const net=g.rev.map((v,q)=>v-g.tc[q]-g.reg[q]-g.bal[q]),cn=cum(net),peak=-Math.min(0,...cn),opc=cum(g.rev.map((v,q)=>v-g.tc[q])),opPeak=-Math.min(0,...opc);
+ const fp=g.rev.findIndex((v,q)=>v-g.tc[q]>0&&g.rev.slice(q).every((w,j)=>w-g.tc[q+j]>0));const y5=sumA(g.rev,16,19),e5=y5-sumA(g.tc,16,19),fr=cum(g.fund);
+ $('#dashT').textContent=`Amlak commits ${fa(commit)}; the group is EBITDA-positive from ${fp<0?'beyond Year 5':yl(fp)} and earns ${fa(y5)} in Year 5`;
+ $('#kpis').innerHTML=[[fa(commit),'Total commitment: envelopes, regulatory and balance-sheet capital'],[fa(peak),'Peak cash need, capital included'],[fa(opPeak),'Peak operating burn before break-even'],[fp<0?'After Year 5':yl(fp),'Group EBITDA-positive from'],[fa(y5),'Year 5 revenue'],[`${fa(e5)} · ${y5?Math.round(e5/y5*100):0}%`,'Year 5 EBITDA and margin']].map(([a,b])=>`<div class="kt"><b>${a}</b><span>${b}</span></div>`).join('');
+ $('#askC').textContent=fa(commit)+' in the '+['Capital-light','Moderate','Accelerated'][s]+' case';
+ const L=xl();chart($('#chRev'),{labels:L,stacks:ORDER.map(c=>({name:NMF[c],color:ECOL[c],vals:agg(m.co[c].rev)})),lines:[{name:'Group EBITDA',color:'var(--ink)',vals:agg(g.rev.map((v,q)=>v-g.tc[q]))}]});
+ keys('#kRev',[...ORDER.map(c=>[NMF[c],ECOL[c]]),['Group EBITDA','var(--ink)',1]]);
+ const need=cn.map(v=>-v),pick=a=>[3,7,11,15,19].map(q=>a[q]);
+ chart($('#chCash'),{labels:L,lines:[{name:'Cash needed to date',color:'var(--red)',vals:pick(need)},{name:'Funding released to date',color:'var(--blue)',vals:pick(fr),dash:1}]});
+ keys('#kCash',[['Cash needed to date','var(--red)',1],['Funding released to date','var(--blue)',1]]);
+ const gap=need.map((v,q)=>v-fr[q]),mg=Math.max(...gap),gq=gap.indexOf(mg);
+ $('#dashNote').textContent=(mg>0.05?`Tranches fall short of the cash need by up to ${fa(mg)} in ${yl(gq)}; the gates or the tranche split need to move. `:'Tranches released at the gates stay ahead of the cash need throughout. ')+`Year 5 group value to Amlak after a ${S.disc}% holding discount: ${fa(valueNet(s))}. All six companies start at Day 0, as the case documents assume.`}
+// costs
+function renderCosts(){const s=S.s,m=model();const rows=[['setup','Set-up (formation, legal, Sharia)'],['build','Build (technology x3)'],['lic','Licensing (three years)'],['hr','HR'],['opex','Opex and admin'],['mkt','Marketing and growth'],['cont','Contingency and partner allowance (held)'],['total','Envelope (business case authorisation)'],['regcap','Regulatory capital (held)'],['balcap','Balance-sheet capital']];
+ const tot=k=>ORDER.reduce((a,c)=>a+m.co[c].env[k],0);
+ $('#costT').innerHTML=`<thead><tr><th>Cost head, AED M</th>${ORDER.map(c=>`<th class="n">${NMF[c]}</th>`).join('')}<th class="n">Group</th></tr></thead><tbody>${rows.map(([k,l])=>`<tr${k==='total'?' class="tot"':''}><td>${l}</td>${ORDER.map(c=>`<td class="n num">${m.co[c].env[k]?m.co[c].env[k].toFixed(2):''}</td>`).join('')}<td class="n num"><b>${tot(k).toFixed(2)}</b></td></tr>`).join('')}<tr class="tot"><td>Committed at Day 0</td>${ORDER.map(c=>{const e=m.co[c].env;return `<td class="n num">${(e.total+e.regcap+e.balcap).toFixed(2)}</td>`}).join('')}<td class="n num">${(tot('total')+tot('regcap')+tot('balcap')).toFixed(2)}</td></tr></tbody>`;
+ chips('#coA',F.coA,v=>{F.coA=v;renderCosts()});const x=ent(m,F.coA),L=xl();
+ chart($('#chCost'),{labels:L,stacks:HEADS.map(([h,n])=>({name:n,color:HC[h],vals:agg(x.cost[h])})),lines:[{name:'Revenue',color:'var(--ink)',vals:agg(x.rev)}]});
+ keys('#kCost',[...HEADS.map(([h,n])=>[n,HC[h]]),['Revenue','var(--ink)',1]]);
+ const mods=['portal','tok','fin','inv','cap'],al=mods.reduce((a,c)=>a+ALONE[c],0),mo=mods.reduce((a,c)=>a+BUILD[c],0),sh=mods.reduce((a,c)=>a+SHARED[c],0);let run=0;
+ $('#buildT').innerHTML=`<thead><tr><th>Module, in phase order</th><th class="n">Alone</th><th class="n">Module on OS</th><th class="n">Platform added</th><th class="n">Cumulative gap</th></tr></thead><tbody>${mods.map(c=>{run+=BUILD[c]+SHARED[c]-ALONE[c];return `<tr><td>${NMF[c]}</td><td class="n num">${ALONE[c].toFixed(2)}</td><td class="n num">${BUILD[c].toFixed(2)}</td><td class="n num">${SHARED[c].toFixed(2)}</td><td class="n num${run>0?' neg':''}">${run>0?'+':''}${run.toFixed(2)}</td></tr>`}).join('')}<tr class="tot"><td>Total, AED M</td><td class="n num">${al.toFixed(2)}</td><td class="n num">${mo.toFixed(2)}</td><td class="n num">${sh.toFixed(2)}</td><td class="n num">${(mo+sh-al)>0?'+':''}${(mo+sh-al).toFixed(2)}</td></tr></tbody>`;
+ $('#buildNote').textContent=`On build cost alone, the OS costs ${fa(mo+sh-al)} more than five separate builds (technology module costing at three times; USD at 3.6725). Each venture module is cheaper on the OS; the platform is the shared cost. The case for the OS rests on the shared customer record, shared data and faster launch of each venture.`}
+// revenue and cash
+function renderCash(){const s=S.s,m=model();
+ $('#strT').innerHTML=`<thead><tr><th>Company</th><th>Stream</th><th>How it is earned</th><th class="n">Share of Year 5</th><th class="n">Own Year 5, AED M</th></tr></thead><tbody>${ORDER.map(c=>STREAMS[c].map((st,i)=>`<tr><td>${i?'':'<b>'+NMF[c]+'</b>'}</td><td>${esc(st[0])}</td><td class="sm mut">${esc(st[2])}</td><td class="n num">${Math.round(st[1]*100)}%</td><td class="n num">${(REV[c][s]*st[1]).toFixed(1)}</td></tr>`).join('')).join('')}</tbody>`;
+ chips('#coB',F.coB,v=>{F.coB=v;renderCash()});const id=F.coB,x=ent(m,id),L=xl();
+ const stacks=id==='group'?ORDER.map(c=>({name:NMF[c],color:ECOL[c],vals:agg(m.co[c].rev)})):STREAMS[id].map((st,i)=>({name:st[0],color:SCOL[i],vals:agg(x.rev.map(v=>v*st[1]))}));
+ chart($('#chStr'),{labels:L,stacks,lines:[{name:'Operating cost',color:'var(--red)',vals:agg(x.tc)}]});
+ keys('#kStr',[...stacks.map(t=>[t.name,t.color]),['Operating cost','var(--red)',1]]);
+ const Y=[0,1,2,3,4],ys=a=>Y.map(y=>sumA(a,y*4,y*4+3)),rv=ys(x.rev),cs=ys(x.tc),cap=ys(x.reg.map((v,q)=>v+x.bal[q])),fd=ys(x.fund),eb=rv.map((v,i)=>v-cs[i]),nt=eb.map((v,i)=>v-cap[i]),cu=cum(nt),cf=cum(fd);
+ $('#cfH').textContent='Cash flow and outlay by year: '+NMF[id];
+ const row=(l,a,cls)=>`<tr${cls?' class="'+cls+'"':''}><td>${l}</td>${a.map(v=>`<td class="n num${v<-0.005?' neg':''}">${v.toFixed(1)}</td>`).join('')}</tr>`;
+ $('#cfT').innerHTML=`<thead><tr><th>AED M</th>${Y.map(y=>`<th class="n">Year ${y+1}</th>`).join('')}</tr></thead><tbody>${row('Revenue',rv)}${row('Operating cost',cs.map(v=>-v))}${row('EBITDA',eb,'tot')}${row('Capital held or deployed',cap.map(v=>-v))}${row('Net cash flow',nt)}${row('Cumulative cash',cu,'tot')}${row('Funding released, cumulative',cf)}${row('Headroom',cf.map((v,i)=>v+cu[i]),'tot')}</tbody>`;
+ renderInt()}
+function intFlows(){const s=S.s,m=model(),f=S.fee/100,ops=['portal','tok','fin','inv','cap'];
+ const os=Z(),ss=Z(),rf=Z(),mg=Z(),ssBy={},osBy={};ops.forEach(c=>{ssBy[c]=Z();osBy[c]=m.co[c].rev.map(v=>v*f)});
+ const dep=cum(m.co.cap.bal.map((v,q)=>v));const hrT=Z();ops.forEach(c=>m.co[c].cost.hr.forEach((v,q)=>hrT[q]+=v));
+ for(let q=0;q<NQ;q++){ops.forEach(c=>{os[q]+=osBy[c][q];const sh=hrT[q]?m.co[c].cost.hr[q]/hrT[q]:0;ssBy[c][q]=.4*m.co.hold.cost.opex[q]*1.05*sh;ss[q]+=ssBy[c][q]});
+  rf[q]=.1*m.co.tok.rev[q]*.62+.1*m.co.fin.rev[q]*.25;mg[q]=.01/4*(dep[q]-(q>=STARTS[F.seq].inv+TTRQ.inv?0:0))}
+ return{os,ss,rf,mg,ssBy,osBy,m}}
+function renderInt(){$('#fee2V').textContent=S.fee+'%';$('#fee2').value=S.fee;const I=intFlows(),m=I.m,Y=[0,1,2,3,4],ys=a=>Y.map(y=>sumA(a,y*4,y*4+3));
+ const lines=[['OS licence fees: OpCos to platform',I.os],['Shared services: OpCos to platform',I.ss],['Referral credits: Tokenization and Financing to Portal',I.rf],['Management fee: capital vehicle to Investment',I.mg]],tot=Z().map((_,q)=>lines.reduce((a,l)=>a+l[1][q],0));
+ $('#intT').innerHTML=`<thead><tr><th>Internal flow, AED M</th>${Y.map(y=>`<th class="n">Y${y+1}</th>`).join('')}</tr></thead><tbody>${lines.map(([l,a])=>`<tr><td>${l}</td>${ys(a).map(v=>`<td class="n num">${v.toFixed(1)}</td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Total internal revenue</td>${ys(tot).map(v=>`<td class="n num">${v.toFixed(1)}</td>`).join('')}</tr><tr><td>Eliminated on consolidation</td>${ys(tot).map(v=>`<td class="n num neg">${(-v).toFixed(1)}</td>`).join('')}</tr><tr class="tot"><td>Effect on group revenue</td>${Y.map(()=>`<td class="n num">0.0</td>`).join('')}</tr></tbody>`;
+ const q0=16,q1=19,ops=['portal','tok','fin','inv','cap'],y5=a=>sumA(a,q0,q1);
+ const inn={hold:y5(I.os)+y5(I.ss),portal:y5(I.rf),tok:0,fin:0,inv:y5(I.mg),cap:0};
+ const out={hold:0,portal:y5(I.osBy.portal)+y5(I.ssBy.portal),tok:y5(I.osBy.tok)+y5(I.ssBy.tok)+y5(m.co.tok.rev)*.62*.1,fin:y5(I.osBy.fin)+y5(I.ssBy.fin)+y5(m.co.fin.rev)*.25*.1,inv:y5(I.osBy.inv)+y5(I.ssBy.inv),cap:y5(I.osBy.cap)+y5(I.ssBy.cap)+y5(I.mg)};
+ let te=0,tg=0;const rows=ORDER.map(c=>{const ex=y5(m.co[c].rev),eb=ex+inn[c]-out[c]-y5(m.co[c].tc);te+=eb;tg+=ex-y5(m.co[c].tc);return `<tr><td>${NMF[c]}</td><td class="n num">${ex.toFixed(1)}</td><td class="n num">${inn[c].toFixed(1)}</td><td class="n num">${out[c]?(-out[c]).toFixed(1):'0.0'}</td><td class="n num${eb<0?' neg':''}">${eb.toFixed(1)}</td></tr>`}).join('');
+ $('#entT').innerHTML=`<thead><tr><th>Year 5, AED M</th><th class="n">External revenue</th><th class="n">Internal in</th><th class="n">Internal out</th><th class="n">Own EBITDA</th></tr></thead><tbody>${rows}<tr class="tot"><td>Sum of own EBITDA</td><td></td><td></td><td></td><td class="n num">${te.toFixed(1)}</td></tr><tr class="tot"><td>Consolidated EBITDA</td><td></td><td></td><td></td><td class="n num">${tg.toFixed(1)}</td></tr></tbody>`}
+// stakeholders
+const TP=[[0,'Day 0'],[3,'Launch'],[7,'Growth'],[11,'Scale'],[19,'Maturity']];
+function renderStake(){const s=S.s,seq=F.seq,rq=c=>STARTS[seq][c]+TTRQ[c],st=(on,live)=>q=>q<on?0:q<live?1:q<live+8?2:3;
+ const orgs=TP.map(([q])=>{let a=0;for(let k=2;k<=q;k++){a=a*(1-.026)+[40,70,110][s]/4}return Math.round(a)});
+ const G=[['Government and regulators',st(0,2),TP.map((_,i)=>i?'':'14 connections planned')],['Buyers, tenants and investors',st(0,rq('portal')),['0','250k monthly users','600k','950k','1.5M']],['Brokers and agencies',st(0,rq('portal')),['Pilot','489 offices (5% of 9,785)','','','']],['Platform subscribers',st(1,rq('hold')),orgs.map(v=>v?v+' organisations':'')],['Developers',st(STARTS[seq].tok,rq('tok')),['','','','','']],['Banks',st(1,rq('fin')),['','Data and referral lines','','','']],['Insurers and telcos',st(4,8),['','','','','']],['Capital partners',st(STARTS[seq].inv,rq('inv')),['','','','','']],['Suppliers and builders',st(8,12),['','','','','']],['Live partners, all groups',()=>-1,['0','16','38','75','140']]];
+ const lab=['Not yet','Onboarding','Live','Mature'];
+ $('#progT').innerHTML=`<thead><tr><th>Stakeholder group</th>${TP.map(t=>`<th>${t[1]}</th>`).join('')}</tr></thead><tbody>${G.map(([n,fn,cnt])=>`<tr><td><b>${n}</b></td>${TP.map(([q],i)=>{const v=fn(q);return `<td>${v<0?'':`<span class="st${v}">${lab[v]}</span>`}${cnt[i]?`<span class="cell2">${esc(cnt[i])}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+ const STK=[['Buyers, tenants and investors','Portal OpCo','Platform identity record, by consent','Portal, Financing, Tokenization, Investment'],['Brokers and agencies','Portal OpCo','Platform, licence verified once','Portal subscriptions; referral credits'],['Developers','Tokenization and Portal OpCos','Platform','Issuance, project pages, financing'],['Banks','Platform for data and referrals; Financing OpCo for funding','Platform partner registry','Financing; OS subscriptions'],['Insurers and telcos','Platform','Platform partner registry','OS revenue share'],['Capital partners','Investment OpCo and capital vehicle','OpCo of record','Investment products, strategic capital'],['Government and regulators','Platform for connections; OpCos for licences','Not applicable','Enables every venture']];
+ $('#stkT').innerHTML=`<thead><tr><th>Group</th><th>Pays CAC</th><th>Record held</th><th>Earns LTV for</th></tr></thead><tbody>${STK.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):'<b>'+esc(c)+'</b>'}</td>`).join('')}</tr>`).join('')}</tbody>`;renderCalc()}
+const PRE=[{n:'Broker office',cac:4958,arpu:30000,mg:40,ch:20,pr:1.5,xs:20,note:'CAC: concept paper broker budget per active office, Capital-light (USD 1,350). Revenue per office: Accelerated portal subscriptions at Year 5 over 36% of 9,785 offices (derived). Margin: case documents. Churn: concept paper stress case. Products and cross-sell cost: assumed.'},{n:'Retail customer',cac:39,arpu:51,mg:40,ch:30,pr:1.8,xs:20,note:'CAC: concept paper consumer budget per verified user, Capital-light (USD 10.56). Revenue per customer: Capital-light group revenue at Year 5 over 1.5M monthly users (derived, crude). Churn, products and cross-sell cost: assumed. Indicative until Amlak confirms its unit metrics.'}];
+const CF=[['cac','CAC, AED'],['arpu','Revenue a year from the first product, AED'],['mg','Margin, %'],['ch','Churn a year, %'],['pr','Products per customer on the OS'],['xs','Cost to win each extra product, % of CAC']];
+function renderCalc(){const P=PRE[F.preset];$('#preset').innerHTML=PRE.map((p,i)=>`<button aria-pressed="${i===F.preset}" data-v="${i}">${p.n}</button>`).join('');
+ $('#calc').innerHTML=CF.map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="c-${k}" value="${P[k]}" step="any"></label>`).join('');calcOut();$('#calcNote').textContent=P.note}
+function calcOut(){const v=k=>+$('#c-'+k).value||0,cac=v('cac'),ar=v('arpu'),mg=v('mg')/100,ch=Math.max(v('ch'),1)/100,pr=Math.max(v('pr'),1),xs=v('xs')/100;
+ const ltv=ar*mg/ch,r1=cac?ltv/cac:0,ltvO=ltv*pr,cacO=cac*(1+(pr-1)*xs),r2=cacO?ltvO/cacO:0,pay=ar*mg?cac/(ar*mg/12):0;
+ $('#calcOut').innerHTML=[[`${r1.toFixed(1)}x`,`One business case: LTV AED ${Math.round(ltv).toLocaleString('en-US')} on CAC AED ${Math.round(cac).toLocaleString('en-US')}`],[`${r2.toFixed(1)}x`,`On the OS: LTV AED ${Math.round(ltvO).toLocaleString('en-US')} on CAC AED ${Math.round(cacO).toLocaleString('en-US')}`],[`${pay.toFixed(1)} months`,'CAC payback, first product'],[`${r1?(r2/r1).toFixed(2):'0'}x`,'What the OS adds to LTV to CAC']].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('')}
+// cap tables per business case
+function renderCaps(){
+ const RND={hc:'Amlak holds 100% at formation. One group investor takes 10% once the platform has two external revenue lines; Amlak keeps 90%.',hold:'The HoldCo holds 80%. 10% is reserved for the founding team and entrepreneurs in residence and 10% for a technology partner, each granted only against a contribution the Board approves.',portal:'A growth investor takes 10% once the retention, CAC and paying-agency gates are met.',tok:'A strategic partner takes 10%, bringing distribution or custody.',fin:'A partner bank takes 10% with its forward funding commitment.',inv:'Management holds 15%; carried interest sits at fund level.',cap:'Held 100% by Amlak directly; capital deployed in two tranches.'};
+ $('#capc').innerHTML=CORD.map(id=>{const hs=[];TS.forEach(([st])=>cap(id,st).forEach(x=>{if(!hs.includes(x[0]))hs.push(x[0])}));
+  return `<div class="panel"><h3>${CAPS[id]}</h3><div class="tw scroll" style="margin-top:10px"><table><thead><tr><th>Holder</th>${TS.map(t=>`<th class="n">${t[1]}</th>`).join('')}</tr></thead><tbody>${hs.map(h=>`<tr><td>${esc(h)}</td>${TS.map(([st])=>{const x=cap(id,st).find(y=>y[0]===h);return `<td class="n num">${x?x[1]+'%':''}</td>`}).join('')}</tr>`).join('')}<tr class="tot"><td>Amlak look-through</td>${TS.map(([st])=>`<td class="n num">${lt(id,st)}</td>`).join('')}</tr></tbody></table></div><p class="note">${RND[id]}</p></div>`}).join('')}
+// wiring
+function applySeq(){ORDER.forEach(id=>{E[id].start=STARTS[F.seq][id];E[id].rev=STARTS[F.seq][id]+TTRQ[id]})}
+const roFin=new ResizeObserver(()=>{renderDash();renderCosts();renderCash()});
+function renderFin(){applySeq();renderDash();renderCosts();renderCash();renderStake();renderCaps()}
+const syncSeg=(sel,v)=>$(sel)&&$(sel).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==String(v)));
+const setScen=v=>{S.s=v;S.sv=v;['#scen','#scen2','#fscen'].forEach(x=>syncSeg(x,v));renderView();renderValue();renderFin()};
+$('#fscen').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScen(+b.dataset.v)});
+$('#scen').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScen(+b.dataset.v)});
+$('#scen2').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setScen(+b.dataset.v)});
+$('#fee2').addEventListener('input',e=>{S.fee=+e.target.value;renderInt()});
+$('#preset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.preset=+b.dataset.v;renderCalc()});
+$('#calc').addEventListener('input',calcOut);
+['#chRev','#chCash','#chCost','#chStr'].forEach(x=>roFin.observe($(x)));
+
+// nav
+const links=[...document.querySelectorAll('nav.scroll a')],navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>navIO.observe(s));
+applySeq();renderPath();renderOpts();renderView();renderValue();renderFin();
+// living background
+const cv=$('#net'),cx=cv.getContext('2d'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let P=[],run=false,raf=0;
+const size=()=>{const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;cv.width=w*r;cv.height=h*r;cx.setTransform(r,0,0,r,0,0);const n=Math.round(Math.min(80,w*h/16000));P=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))};
+const frame=()=>{const w=cv.clientWidth,h=cv.clientHeight;cx.clearRect(0,0,w,h);for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+ for(let i=0;i<P.length;i++){const a=P[i];cx.fillStyle='rgba(12,101,58,.45)';cx.beginPath();cx.arc(a.x,a.y,1.6,0,7);cx.fill();for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){cx.strokeStyle=`rgba(12,101,58,${.18*(1-d/120)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+ if(run&&!rm)raf=requestAnimationFrame(frame)};
+const roNet=new ResizeObserver(()=>{size();frame()});roNet.observe(cv);
+const ioNet=new IntersectionObserver(([en])=>{run=en.isIntersecting;cancelAnimationFrame(raf);if(run&&!rm)raf=requestAnimationFrame(frame)});ioNet.observe(cv);
+}
+</script>
+</body>
+</html>
